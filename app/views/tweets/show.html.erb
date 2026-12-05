@@ -1,0 +1,36 @@
+<h1>GeekTwitter</h1>
+<h3>Tweet詳細</h3>
+
+<div class="tweet">
+
+  <% if @tweet.image.attached? %>
+    <%= image_tag @tweet.image, width: 300 %>
+  <% end %>
+
+  <% if @tweet.youtube_url.present? %>
+    <iframe
+      width="560"
+      height="315"
+      src="https://www.youtube.com/embed/<%= find_youtube_url(@tweet.youtube_url) %>"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  <% end %>
+
+  <p><%= @tweet.about %></p>
+  <p><%= @tweet.created_at %></p>
+
+</div>
+
+<% if user_signed_in? && @tweet.user_id == current_user.id %>
+  <%= link_to "編集する", edit_tweet_path(@tweet) %>
+  <%= button_to "削除する", tweet_path(@tweet), method: :delete %>
+<% end %>
+
+<%= link_to "Tweet一覧に戻る", tweets_path %>
+
+<% @tweet.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+<% end %>

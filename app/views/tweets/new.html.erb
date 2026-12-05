@@ -1,0 +1,116 @@
+<h1>新規投稿</h1>
+
+<!-- 投稿タイプの選択 -->
+<div>
+    <%= link_to "選手",
+        new_tweet_path(post_type: "選手") %>
+
+    <%= link_to "チーム",
+        new_tweet_path(post_type: "チーム") %>
+
+    <%= link_to "試合",
+        new_tweet_path(post_type: "試合") %>
+</div>
+
+<h2><%= @tweet.post_type %>の投稿</h2>
+
+<!-- エラーメッセージ -->
+<% if @tweet.errors.any? %>
+    <ul>
+        <% @tweet.errors.full_messages.each do |message| %>
+    <li><%= message %></li>
+        <% end %>
+    </ul>
+<% end %>
+
+<%= form_with model: @tweet do |f| %>
+
+    <!-- 投稿タイプを保存 -->
+    <%= f.hidden_field :post_type %>
+
+    <!-- 選手投稿 -->
+    <% if @tweet.post_type == "選手" %>
+
+        <div>
+        <%= f.label :name, "選手名" %>
+        <%= f.text_field :name %>
+        </div>
+
+    <div>
+        <%= f.label :belong_to, "所属チーム" %>
+        <%= f.text_field :belong_to %>
+    </div>
+
+    <div>
+        <%= f.label :image, "画像" %>
+        <%= f.file_field :image %>
+    </div>
+
+    <!-- チーム投稿 -->
+    <% elsif @tweet.post_type == "チーム" %>
+
+    <div>
+        <%= f.label :name, "チーム名" %>
+        <%= f.text_field :name %>
+    </div>
+
+    <div>
+        <%= f.label :belong_to, "所属リーグ" %>
+        <%= f.text_field :belong_to %>
+    </div>
+
+    <div>
+        <%= f.label :image, "画像" %>
+        <%= f.file_field :image %>
+    </div>
+
+    <!-- 試合投稿 -->
+    <% elsif @tweet.post_type == "試合" %>
+
+    <div>
+        <%= f.label :name, "対戦カード" %>
+        <%= f.text_field :name,
+            placeholder: "日本 vs スペイン" %>
+    </div>
+
+    <div>
+        <%= f.label :year, "大会の開催年" %>
+        <%= f.number_field :year %>
+    </div>
+
+    <div>
+        <%= f.label :competition, "大会名" %>
+        <%= f.text_field :competition %>
+    </div>
+
+    <% end %>
+
+    <!-- 全投稿共通 -->
+    <div>
+        <%= f.label :about, "紹介・おすすめポイント" %>
+        <%= f.text_area :about %>
+    </div>
+
+    <div>
+        <%= f.label :youtube_url, "YouTube URL" %>
+        <%= f.text_field :youtube_url, size: 60 %>
+    </div>
+
+    <div class='form-group'>
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+    </div>
+
+    <div>
+        <%= f.submit "投稿する" %>
+    </div>
+
+<% end %>
+
+<%= link_to "一覧に戻る", tweets_path %>

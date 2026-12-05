@@ -1,0 +1,19 @@
+<div class="mypage">
+  <h1>マイページ</h1>
+
+  <h2>自分の投稿</h2>
+
+  <% if @tweets.any? %>
+    <% @tweets.each do |tweet| %>
+      <div>
+        <h3><%= link_to tweet.name, tweet_path(tweet) %></h3>
+        <p><%= tweet.about %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p>まだ投稿がありません。</p>
+  <% end %>
+
+  <%= link_to "投稿一覧に戻る", tweets_path %>
+  <%= link_to "トップページに戻る", root_path %>
+</div>

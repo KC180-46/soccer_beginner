@@ -1,0 +1,81 @@
+<h1>サッカー情報一覧</h1>
+
+<%= link_to "新規投稿", new_tweet_path %>
+
+<!-- 投稿タイプの絞り込み -->
+<div>
+  <%= link_to "すべて", tweets_path %>
+
+  <%= link_to "選手",
+      tweets_path(post_type: "選手") %>
+
+  <%= link_to "チーム",
+      tweets_path(post_type: "チーム") %>
+
+  <%= link_to "試合",
+      tweets_path(post_type: "試合") %>
+</div>
+
+<hr>
+
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <%= text_field_tag :tag %>
+    <%= submit_tag 'タグを追加' %>
+<% end %>
+
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <% Tag.all.each do |t| %>
+        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+    <% end %>
+    <%= submit_tag '検索' %>
+<% end %>
+
+<!-- 投稿一覧 -->
+<% @tweets.each do |tweet| %>
+
+  <div class="tweet">
+    <h2><%= tweet.name %></h2>
+
+    <p>投稿者ID：<%= tweet.user_id %></p>
+
+    <p>種類：<%= tweet.post_type %></p>
+
+    <!-- 選手・チーム投稿 -->
+    <% if tweet.post_type == "選手" ||
+          tweet.post_type == "チーム" %>
+
+      <% if tweet.image.attached? %>
+        <%= image_tag tweet.image, width: 200 %>
+      <% end %>
+
+      <% if tweet.post_type == "選手" %>
+        <p>所属チーム：<%= tweet.belong_to %></p>
+      <% else %>
+        <p>所属リーグ：<%= tweet.belong_to %></p>
+      <% end %>
+
+    <!-- 試合投稿 -->
+    <% elsif tweet.post_type == "試合" %>
+
+      <p>開催年：<%= tweet.year %>年</p>
+      <p>大会名：<%= tweet.competition %></p>
+
+    <% end %>
+
+    <p><%= tweet.about %></p>
+
+    <% tweet.tags.each do |tag| %>
+        <span>#<%= tag.name %></span>
+    <% end %>
+
+    <%= link_to "詳細を見る", tweet_path(tweet) %>
+
+    <% if user_signed_in? && tweet.user_id == current_user.id %>
+      <%= link_to "編集する", edit_tweet_path(tweet) %>
+      <%= button_to "削除する", tweet_path(tweet), method: :delete %>
+    <% end %>
+
+    <hr>
+  </div>
+
+<% end %>
