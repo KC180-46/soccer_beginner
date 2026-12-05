@@ -9,23 +9,34 @@ class TweetsController < ApplicationController
     end
 
     def index
+        # 入力されたタグを登録
+        tag_name = params[:tag].to_s.strip
+        Tag.find_or_create_by(name: tag_name) if tag_name.present?
 
-        if params[:tag]
-            Tag.create(name: params[:tag])
-        end
-
+        # まず全投稿を取得
         @tweets = Tweet.all
 
-        if params[:tag_ids]
-            @tweets = []
-            params[:tag_ids].each do |key, value|
-                if value == "1"
-                    tag_tweets = Tag.find_by(name: key).tweets
-                    @tweets = @tweets.empty? ? tag_tweets : @tweets & tag_tweets
-                end
+        # 投稿タイプで絞り込む
+        if %w[選手 チーム 試合].include?(params[:post_type])
+            @tweets = @tweets.where(post_type: params[:post_type])
+        end
+
+        # 選択されたタグで絞り込む
+        selected_tag_names = []
+
+        if params[:tag_ids].present?
+            params[:tag_ids].each do |name, value|
+                selected_tag_names << name if value == "1"
             end
         end
 
+        selected_tag_names.each do |tag_name|
+            tag = Tag.find_by(name: tag_name)
+            @tweets = @tweets.where(id: tag ? tag.tweets.select(:id) : [])
+        end
+
+        # 新しい投稿を上に表示
+        @tweets = @tweets.order(created_at: :desc)
     end
 
     def new

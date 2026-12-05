@@ -1,81 +1,173 @@
-<h1>サッカー情報一覧</h1>
 
-<%= link_to "新規投稿", new_tweet_path %>
 
-<!-- 投稿タイプの絞り込み -->
-<div>
-  <%= link_to "すべて", tweets_path %>
+<div class="tweets-index-page">
+  <div class="index-container">
 
-  <%= link_to "選手",
-      tweets_path(post_type: "選手") %>
+    <!-- ページタイトル -->
+    <section class="index-heading">
+      <div class="index-heading-text">
+        <span class="index-eyebrow">SOCCER COMMUNITY</span>
+        <h1>サッカーのおすすめ情報</h1>
+        <p>選手・チーム・試合について、みんなのおすすめをチェックしよう。</p>
+      </div>
 
-  <%= link_to "チーム",
-      tweets_path(post_type: "チーム") %>
+      <%= link_to "＋ 新しく投稿する", new_tweet_path, class: "new-post-button" %>
+    </section>
 
-  <%= link_to "試合",
-      tweets_path(post_type: "試合") %>
-</div>
+    <!-- 投稿タイプの絞り込み -->
+    <section class="category-section">
+      <h2 class="section-title">カテゴリーから探す</h2>
 
-<hr>
+      <div class="category-tabs">
+        <%= link_to "すべて", tweets_path,
+            class: "category-tab #{params[:post_type].blank? ? 'is-active' : ''}" %>
 
-<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
-    <%= text_field_tag :tag %>
-    <%= submit_tag 'タグを追加' %>
-<% end %>
+        <%= link_to "選手", tweets_path(post_type: "選手"),
+            class: "category-tab #{params[:post_type] == '選手' ? 'is-active' : ''}" %>
 
-<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
-    <% Tag.all.each do |t| %>
-        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
-    <% end %>
-    <%= submit_tag '検索' %>
-<% end %>
+        <%= link_to "チーム", tweets_path(post_type: "チーム"),
+            class: "category-tab #{params[:post_type] == 'チーム' ? 'is-active' : ''}" %>
 
-<!-- 投稿一覧 -->
-<% @tweets.each do |tweet| %>
+        <%= link_to "試合", tweets_path(post_type: "試合"),
+            class: "category-tab #{params[:post_type] == '試合' ? 'is-active' : ''}" %>
+      </div>
+    </section>
 
-  <div class="tweet">
-    <h2><%= tweet.name %></h2>
+    <!-- タグ検索 -->
+    <section class="tag-search-section">
+      <div class="tag-search-header">
+        <div>
+          <h2 class="section-title">タグで探す</h2>
+          <p>気になるキーワードを追加したり、タグを選んで投稿を絞り込めます。</p>
+        </div>
+      </div>
 
-    <p>投稿者ID：<%= tweet.user_id %></p>
+      <!-- タグの追加 -->
+      <div class="tag-add-area">
+        <%= form_tag({controller: "tweets", action: "index"}, method: :get, class: "tag-add-form") do %>
+          <%= hidden_field_tag :post_type, params[:post_type] if params[:post_type].present? %>
+          <%= text_field_tag :tag, params[:tag], placeholder: "例：日本代表、プレミアリーグ" %>
+          <%= submit_tag "タグを追加", class: "tag-add-button" %>
+        <% end %>
+        <span class="tag-help-text">※ タグを追加すると、下の検索候補に表示されます。</span>
+      </div>
 
-    <p>種類：<%= tweet.post_type %></p>
+      <!-- タグの選択 -->
+      <%= form_tag({controller: "tweets", action: "index"}, method: :get, class: "tag-filter-form") do %>
+        <%= hidden_field_tag :post_type, params[:post_type] if params[:post_type].present? %>
 
-    <!-- 選手・チーム投稿 -->
-    <% if tweet.post_type == "選手" ||
-          tweet.post_type == "チーム" %>
+        <div class="tag-list">
+          <% Tag.all.each do |t| %>
+            <label class="tag-checkbox">
+              <%= check_box :tag_ids, t.name,
+                  { checked: params.dig(:tag_ids, t.name) == "1" }, "1", "0" %>
+              <span>#<%= t.name %></span>
+            </label>
+          <% end %>
+        </div>
 
-      <% if tweet.image.attached? %>
-        <%= image_tag tweet.image, width: 200 %>
+        <div class="tag-filter-actions">
+          <%= submit_tag "このタグで検索", class: "tag-search-button" %>
+          <%= link_to "タグ検索を解除", tweets_path(post_type: params[:post_type]), class: "tag-reset-link" %>
+        </div>
       <% end %>
+    </section>
 
-      <% if tweet.post_type == "選手" %>
-        <p>所属チーム：<%= tweet.belong_to %></p>
+    <!-- 投稿一覧 -->
+    <section class="posts-section">
+      <div class="posts-heading">
+        <h2 class="section-title">おすすめ投稿</h2>
+        <span class="posts-count"><%= @tweets.size %> 件</span>
+      </div>
+
+      <% if @tweets.present? %>
+        <div class="tweet-list">
+          <% @tweets.each do |tweet| %>
+            <article class="tweet-card">
+
+              <div class="tweet-card-header">
+                <span class="tweet-type-badge <%= tweet.post_type == '選手' ? 'player-badge' : tweet.post_type == 'チーム' ? 'team-badge' : 'match-badge' %>">
+                  <%= tweet.post_type %>
+                </span>
+
+                <span class="tweet-author">
+                  投稿者：<%= tweet.user&.name || "退会したユーザー" %>
+                </span>
+              </div>
+
+              <h3 class="tweet-title"><%= tweet.name %></h3>
+
+              <!-- 選手・チーム投稿 -->
+              <% if tweet.post_type == "選手" || tweet.post_type == "チーム" %>
+                <div class="tweet-main-content">
+                  <% if tweet.image.attached? %>
+                    <div class="tweet-image-area">
+                      <%= image_tag tweet.image, class: "tweet-image" %>
+                    </div>
+                  <% end %>
+
+                  <div class="tweet-description">
+                    <% if tweet.post_type == "選手" %>
+                      <p class="tweet-sub-info">
+                        <span>所属チーム</span>
+                        <%= tweet.belong_to %>
+                      </p>
+                    <% else %>
+                      <p class="tweet-sub-info">
+                        <span>所属リーグ</span>
+                        <%= tweet.belong_to %>
+                      </p>
+                    <% end %>
+
+                    <p class="tweet-about"><%= tweet.about %></p>
+                  </div>
+                </div>
+
+              <!-- 試合投稿 -->
+              <% elsif tweet.post_type == "試合" %>
+                <div class="tweet-match-info">
+                  <p><span>開催年</span><%= tweet.year %>年</p>
+                  <p><span>大会名</span><%= tweet.competition %></p>
+                </div>
+                <p class="tweet-about"><%= tweet.about %></p>
+              <% else %>
+                <p class="tweet-about"><%= tweet.about %></p>
+              <% end %>
+
+              <!-- タグ -->
+              <% if tweet.tags.any? %>
+                <div class="tweet-tags">
+                  <% tweet.tags.each do |tag| %>
+                    <span>#<%= tag.name %></span>
+                  <% end %>
+                </div>
+              <% end %>
+
+              <!-- 操作ボタン -->
+              <div class="tweet-card-footer">
+                <%= link_to "投稿の詳細を見る →", tweet_path(tweet), class: "detail-link" %>
+
+                <% if user_signed_in? && tweet.user_id == current_user.id %>
+                  <div class="owner-actions">
+                    <%= link_to "編集", edit_tweet_path(tweet), class: "edit-link" %>
+                    <%= button_to "削除", tweet_path(tweet), method: :delete,
+                        class: "delete-button",
+                        form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+                  </div>
+                <% end %>
+              </div>
+
+            </article>
+          <% end %>
+        </div>
       <% else %>
-        <p>所属リーグ：<%= tweet.belong_to %></p>
+        <div class="no-posts">
+          <p class="no-posts-title">該当する投稿がありません</p>
+          <p>カテゴリーやタグを変更して、もう一度探してみてください。</p>
+          <%= link_to "すべての投稿を見る", tweets_path, class: "no-posts-link" %>
+        </div>
       <% end %>
+    </section>
 
-    <!-- 試合投稿 -->
-    <% elsif tweet.post_type == "試合" %>
-
-      <p>開催年：<%= tweet.year %>年</p>
-      <p>大会名：<%= tweet.competition %></p>
-
-    <% end %>
-
-    <p><%= tweet.about %></p>
-
-    <% tweet.tags.each do |tag| %>
-        <span>#<%= tag.name %></span>
-    <% end %>
-
-    <%= link_to "詳細を見る", tweet_path(tweet) %>
-
-    <% if user_signed_in? && tweet.user_id == current_user.id %>
-      <%= link_to "編集する", edit_tweet_path(tweet) %>
-      <%= button_to "削除する", tweet_path(tweet), method: :delete %>
-    <% end %>
-
-    <hr>
   </div>
-
-<% end %>
+</div>
