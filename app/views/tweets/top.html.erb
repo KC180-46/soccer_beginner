@@ -1,22 +1,95 @@
+
 <div class="top-page">
-  <h1>Soccer</h1>
 
-  <p>サッカー観戦をもっと楽しもう。</p>
+  <!-- メインビジュアル -->
+  <main class="top-main">
 
-  <p>
-    自分に合ったチームや選手を見つけたり、
-    サッカーの楽しみ方を知ったりできるサイトです。
-  </p>
+    <section class="top-hero">
 
-  <div>
-    <%= link_to "投稿一覧を見る", tweets_path %>
-  </div>
+      <div class="top-hero-illustration">
+        <div class="top-hero-sun"></div>
+        <div class="top-hero-cloud top-hero-cloud-left"></div>
+        <div class="top-hero-cloud top-hero-cloud-right"></div>
 
-  <div>
-    <%= link_to "推しチーム・選手診断", perfumes_path %>
-  </div>
+        <div class="top-hero-field">
+          <div class="top-field-line"></div>
+          <div class="top-field-center"></div>
+          <div class="top-field-circle"></div>
+        </div>
 
-  <div>
-    <%= link_to "観戦ガイド", tweets_guide_path %>
-  </div>
+        <div class="top-hero-ball">⚽</div>
+        <div class="top-hero-star top-star-one">✦</div>
+        <div class="top-hero-star top-star-two">✧</div>
+      </div>
+
+      <div class="top-hero-text">
+        <h1>Soccer</h1>
+        <p class="top-hero-copy">
+          サッカー観戦を、もっと楽しく。
+        </p>
+        <p class="top-hero-description">
+          自分だけのサッカーの楽しみ方を見つけよう！
+        </p>
+      </div>
+
+    </section>
+
+    <!-- メインメニュー -->
+    <section class="top-menu">
+
+      <div class="top-menu-heading">
+        <span>LET'S ENJOY SOCCER!</span>
+        <h2>何をしてみる？</h2>
+      </div>
+
+      <div class="top-menu-cards">
+
+        <!-- 観戦ガイド -->
+        <%= link_to tweets_guide_path, class: "top-menu-card top-guide-card" do %>
+          <div class="top-card-icon top-guide-icon">
+            <span>📖</span>
+          </div>
+          <div class="top-card-text">
+            <span class="top-card-number">01</span>
+            <h3>観戦ガイド</h3>
+            <p>サッカーの楽しみ方を<br>見つけてみよう！</p>
+          </div>
+          <span class="top-card-arrow">→</span>
+        <% end %>
+
+        <!-- 推しチーム・選手診断 -->
+        <%= link_to perfumes_path, class: "top-menu-card top-diagnosis-card" do %>
+          <div class="top-card-icon top-diagnosis-icon">
+            <span>⚽</span>
+          </div>
+          <div class="top-card-text">
+            <span class="top-card-number">02</span>
+            <h3>チーム・選手診断</h3>
+            <p>あなたにぴったりの<br>推しを探してみよう！</p>
+          </div>
+          <span class="top-card-arrow">→</span>
+        <% end %>
+
+        <!-- 投稿一覧 -->
+        <%= link_to tweets_path, class: "top-menu-card top-posts-card" do %>
+          <div class="top-card-icon top-posts-icon">
+            <span>💬</span>
+          </div>
+          <div class="top-card-text">
+            <span class="top-card-number">03</span>
+            <h3>投稿一覧</h3>
+            <p>みんなの投稿を<br>のぞいてみよう！</p>
+          </div>
+          <span class="top-card-arrow">→</span>
+        <% end %>
+
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="top-footer">
+      <p>Enjoy Football, Enjoy Your Life!</p>
+    </footer>
+
+  </main>
 </div>
