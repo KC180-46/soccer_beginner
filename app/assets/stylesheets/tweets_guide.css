@@ -1,0 +1,2504 @@
+
+/* ========================================
+   サッカー観戦ガイド
+======================================== */
+
+.guide-page {
+  --guide-green: #238447;
+  --guide-green-dark: #155c35;
+  --guide-green-deep: #10482b;
+  --guide-green-light: #e9f4e9;
+  --guide-grass: #d4ebd2;
+  --guide-blue: #2878b8;
+  --guide-blue-dark: #195d91;
+  --guide-blue-light: #e8f3fa;
+  --guide-text: #26352d;
+  --guide-body: #435349;
+  --guide-muted: #728177;
+  --guide-border: #d8e5d9;
+
+  min-height: 100vh;
+  padding: 25px 24px 65px;
+  background: #edf4ec;
+  color: var(--guide-text);
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+.guide-page *,
+.guide-page *::before,
+.guide-page *::after {
+  box-sizing: border-box;
+}
+
+.guide-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide-page p {
+  color: var(--guide-body);
+}
+
+.guide-page section[id] {
+  scroll-margin-top: 25px;
+}
+
+.guide-page .guide-main {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   ページタイトル
+======================================== */
+
+.guide-page .guide-hero {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 30px 35px;
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(15, 77, 43, 0.97) 0%,
+      rgba(31, 119, 69, 0.95) 58%,
+      rgba(40, 120, 184, 0.88) 100%
+    );
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(31, 82, 47, 0.12);
+}
+
+.guide-page .guide-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: center;
+}
+
+.guide-page .guide-eyebrow {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #c6e8d0;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.guide-page .guide-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 2px;
+}
+
+.guide-page .guide-hero-subtitle {
+  margin: 8px 0 0;
+  color: #e2f5e8;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.guide-page .guide-hero-description {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.guide-page .guide-sp-only {
+  display: none;
+}
+
+.guide-page .guide-hero-decoration {
+  position: absolute;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.guide-page .guide-hero-decoration-one {
+  top: 12px;
+  left: 7%;
+  font-size: 55px;
+  transform: rotate(-15deg);
+}
+
+.guide-page .guide-hero-decoration-two {
+  right: 7%;
+  bottom: 4px;
+  font-size: 100px;
+  transform: rotate(-18deg);
+}
+
+.guide-page .guide-hero-field {
+  position: absolute;
+  right: -40px;
+  bottom: -110px;
+  width: 310px;
+  height: 190px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+
+.guide-page .guide-hero-field-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  border-left: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+.guide-page .guide-hero-field-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 85px;
+  height: 85px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.guide-page .guide-hero-field-ball {
+  position: absolute;
+  top: 15px;
+  left: 35px;
+  font-size: 38px;
+}
+
+
+/* ========================================
+   目次
+======================================== */
+
+.guide-page .guide-contents {
+  margin: 25px 0 35px;
+  padding: 23px 25px 25px;
+  border: 1px solid var(--guide-border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(31, 82, 47, 0.05);
+}
+
+.guide-page .guide-contents-heading {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.guide-page .guide-contents-heading span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--guide-green);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.guide-page .guide-contents-heading h2 {
+  margin: 0;
+  color: var(--guide-green-dark);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.guide-page .guide-contents-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-page .guide-contents-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 155px;
+  padding: 15px 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-align: center;
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.guide-page .guide-contents-card:hover {
+  z-index: 2;
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 0 8px 18px rgba(31, 82, 47, 0.12);
+}
+
+.guide-page .guide-contents-card:focus-visible,
+.guide-page .guide-action-link:focus-visible,
+.guide-page .guide-post-link:focus-visible,
+.guide-page .guide-back-to-top:focus-visible {
+  outline: 3px solid #e5ae43;
+  outline-offset: 4px;
+}
+
+.guide-page .guide-contents-green {
+  border-color: #d7eadb;
+  background: #edf7ef;
+}
+
+.guide-page .guide-contents-green:hover {
+  border-color: #9bcaa6;
+  background: #e0f1e4;
+}
+
+.guide-page .guide-contents-blue {
+  border-color: #d8e8f4;
+  background: #edf5fb;
+}
+
+.guide-page .guide-contents-blue:hover {
+  border-color: #a8cde5;
+  background: #e0eff9;
+}
+
+.guide-page .guide-contents-number {
+  position: absolute;
+  top: 8px;
+  left: 11px;
+  color: #82a18c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.guide-page .guide-contents-icon {
+  margin: 8px 0 3px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+.guide-page .guide-contents-title {
+  color: var(--guide-green-dark);
+  font-size: 14px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.guide-page .guide-contents-description {
+  margin-top: 3px;
+  color: var(--guide-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.guide-page .guide-contents-arrow {
+  margin-top: 5px;
+  color: var(--guide-green);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+
+/* ========================================
+   各セクション共通
+======================================== */
+
+.guide-page .guide-section {
+  margin-top: 35px;
+  padding: 30px;
+  border: 1px solid var(--guide-border);
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(31, 82, 47, 0.045);
+}
+
+.guide-page .guide-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 20px;
+  padding-bottom: 17px;
+  border-bottom: 2px solid #e5eee6;
+}
+
+.guide-page .guide-section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 66px;
+  width: 66px;
+  height: 66px;
+  border-radius: 14px;
+  background: var(--guide-green);
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 0 var(--guide-green-dark);
+}
+
+.guide-page .guide-heading-blue .guide-section-number {
+  background: var(--guide-blue);
+  box-shadow: 0 4px 0 var(--guide-blue-dark);
+}
+
+.guide-page .guide-section-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--guide-green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.guide-page .guide-heading-blue .guide-section-label {
+  color: var(--guide-blue);
+}
+
+.guide-page .guide-section-heading h2 {
+  margin: 0;
+  color: var(--guide-green-dark);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.guide-page .guide-heading-blue h2 {
+  color: #1b5d8c;
+}
+
+.guide-page .guide-section-heading p {
+  margin: 3px 0 0;
+  color: var(--guide-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.guide-page .guide-intro {
+  margin: 0 0 23px;
+  padding: 16px 19px;
+  border-left: 4px solid var(--guide-green);
+  border-radius: 0 9px 9px 0;
+  background: #f2f8f2;
+}
+
+.guide-page .guide-intro p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.guide-page .guide-intro p + p {
+  margin-top: 8px;
+}
+
+.guide-page .guide-section p {
+  line-height: 1.9;
+}
+
+.guide-page .guide-subsection {
+  margin-top: 30px;
+}
+
+.guide-page .guide-subsection-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.guide-page .guide-sub-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 48px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #e4f1e6;
+  color: var(--guide-green-dark);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.guide-page .guide-subsection-heading h3 {
+  margin: 0;
+  color: var(--guide-green-dark);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.guide-page .guide-sub-lead {
+  margin: -3px 0 8px;
+  color: var(--guide-green);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.guide-page .guide-subsection > p:not(.guide-sub-lead) {
+  margin: 8px 0 13px;
+  font-size: 14px;
+}
+
+.guide-page .guide-note {
+  margin: 12px 0 0;
+  color: var(--guide-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   01：カード・詳細パネル
+======================================== */
+
+.guide-page .guide-card-grid {
+  display: grid;
+  gap: 17px;
+}
+
+.guide-page .guide-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guide-page .guide-info-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--guide-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 9px rgba(31, 82, 47, 0.045);
+}
+
+.guide-page .guide-card-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 135px;
+  gap: 1px;
+}
+
+.guide-page .guide-visual-stream {
+  background: linear-gradient(135deg, #dcefe2, #b9dfc5);
+}
+
+.guide-page .guide-visual-stadium {
+  background: linear-gradient(135deg, #d9eaf6, #a8cfe7);
+}
+
+.guide-page .guide-visual-news {
+  background: linear-gradient(135deg, #e6f0dc, #c9dfb9);
+}
+
+.guide-page .guide-visual-icon {
+  font-size: 48px;
+  line-height: 1.4;
+}
+
+.guide-page .guide-visual-caption {
+  color: rgba(27, 78, 51, 0.72);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.guide-page .guide-card-body {
+  padding: 16px 17px 18px;
+}
+
+.guide-page .guide-card-body h3 {
+  margin: 7px 0 8px;
+  color: var(--guide-green-dark);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.guide-page .guide-card-body h4 {
+  margin: 0 0 8px;
+  color: var(--guide-blue-dark);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.guide-page .guide-card-body p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.guide-page .guide-detail-panel {
+  margin-top: 19px;
+  padding: 20px 22px;
+  border: 1px solid #dce8dd;
+  border-radius: 12px;
+  background: #f7faf7;
+}
+
+.guide-page .guide-detail-blue {
+  border-color: #d9e8f2;
+  background: #f3f8fc;
+}
+
+.guide-page .guide-detail-green {
+  border-color: #d1e5d5;
+  background: #f0f7f1;
+}
+
+.guide-page .guide-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.guide-page .guide-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #e1efe3;
+  font-size: 22px;
+}
+
+.guide-page .guide-detail-blue .guide-detail-icon {
+  background: #e0edf7;
+}
+
+.guide-page .guide-detail-heading h3 {
+  margin: 0;
+  color: var(--guide-green-dark);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.guide-page .guide-detail-heading p {
+  margin: 1px 0 0;
+  color: var(--guide-muted);
+  font-size: 11px;
+}
+
+.guide-page .guide-detail-panel > p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.guide-page .guide-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.guide-page .guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.guide-page .guide-table th,
+.guide-page .guide-table td {
+  padding: 11px 14px;
+  border: 1px solid #dce7dd;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.guide-page .guide-table th {
+  background: #e4f0e5;
+  color: var(--guide-green-dark);
+  font-weight: 900;
+}
+
+.guide-page .guide-table td {
+  color: var(--guide-body);
+}
+
+.guide-page .guide-table td:first-child {
+  width: 28%;
+  color: var(--guide-green-dark);
+}
+
+.guide-page .guide-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-page .guide-mini-item {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dce8e0;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.guide-page .guide-mini-item > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 25px;
+}
+
+.guide-page .guide-mini-item strong {
+  display: block;
+  color: var(--guide-green-dark);
+  font-size: 13px;
+}
+
+.guide-page .guide-mini-item p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+.guide-page .guide-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.guide-page .guide-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid #d8e8da;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--guide-body);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.guide-page .guide-check-item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--guide-green);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+
+/* ========================================
+   共通：ヒント・締め
+======================================== */
+
+.guide-page .guide-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 13px 15px;
+  border: 1px solid #dce8f2;
+  border-radius: 9px;
+  background: #f0f7fc;
+}
+
+.guide-page .guide-tip-icon {
+  flex: 0 0 auto;
+  font-size: 19px;
+}
+
+.guide-page .guide-tip p {
+  margin: 0;
+  color: #40596a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.guide-page .guide-ending {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 19px 22px;
+  border: 1px solid #d7e9da;
+  border-radius: 11px;
+  background: #edf7ef;
+}
+
+.guide-page .guide-ending-blue {
+  border-color: #d8e8f4;
+  background: #eef6fb;
+}
+
+.guide-page .guide-ending-icon {
+  flex: 0 0 auto;
+  font-size: 32px;
+}
+
+.guide-page .guide-ending h3 {
+  margin: 0 0 4px;
+  color: var(--guide-green-dark);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.guide-page .guide-ending p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   02：リーグ・大会
+======================================== */
+
+.guide-page .guide-country-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 16px;
+}
+
+.guide-page .guide-country-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--guide-border);
+  border-radius: 10px;
+  background: #f8fbf8;
+}
+
+.guide-page .guide-country-flag {
+  flex: 0 0 auto;
+  font-size: 27px;
+  line-height: 1.4;
+}
+
+.guide-page .guide-country-card > div {
+  min-width: 0;
+}
+
+.guide-page .guide-country-card strong {
+  display: block;
+  color: var(--guide-green-dark);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.guide-page .guide-country-card span:not(.guide-country-flag) {
+  display: block;
+  margin-top: 1px;
+  color: var(--guide-blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.guide-page .guide-country-card p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.guide-page .guide-competition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.guide-page .guide-competition-card {
+  padding: 17px;
+  border: 1px solid #dce8f0;
+  border-radius: 10px;
+  background: #f5f9fc;
+}
+
+.guide-page .guide-competition-icon {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 27px;
+}
+
+.guide-page .guide-competition-card h4 {
+  margin: 0 0 6px;
+  color: var(--guide-blue-dark);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.guide-page .guide-competition-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.guide-page .guide-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 45px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+}
+
+.guide-page .guide-compare-card {
+  min-height: 155px;
+  padding: 17px;
+  border: 1px solid var(--guide-border);
+  border-radius: 11px;
+  text-align: center;
+}
+
+.guide-page .guide-compare-club {
+  background: #edf7ef;
+}
+
+.guide-page .guide-compare-national {
+  background: #edf5fb;
+  border-color: #d7e7f3;
+}
+
+.guide-page .guide-compare-icon {
+  display: block;
+  font-size: 30px;
+}
+
+.guide-page .guide-compare-card h4 {
+  margin: 4px 0;
+  color: var(--guide-green-dark);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.guide-page .guide-compare-national h4 {
+  color: var(--guide-blue-dark);
+}
+
+.guide-page .guide-compare-card p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.guide-page .guide-compare-vs {
+  color: var(--guide-muted);
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.guide-page .guide-diagnosis-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 17px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #185c36, #287c50 65%, #2878b8);
+  color: #ffffff;
+}
+
+.guide-page .guide-diagnosis-banner > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.guide-page .guide-diagnosis-banner > div > span {
+  color: #c5e8d1;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.guide-page .guide-diagnosis-banner h3 {
+  margin: 3px 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.guide-page .guide-diagnosis-banner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+
+.guide-page .guide-diagnosis-icon {
+  flex: 0 0 auto;
+  font-size: 42px;
+}
+
+.guide-page .guide-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--guide-green-dark);
+  font-size: 12px;
+  font-weight: 900;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.guide-page .guide-action-link:hover {
+  transform: translateY(-2px);
+  background: #e8f5eb;
+}
+
+
+/* ========================================
+   03：楽しみ方
+======================================== */
+
+.guide-page .guide-enjoy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-page .guide-enjoy-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--guide-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.guide-page .guide-enjoy-reverse {
+  grid-template-columns: minmax(0, 1fr) 220px;
+}
+
+.guide-page .guide-enjoy-reverse .guide-enjoy-visual {
+  order: 2;
+}
+
+.guide-page .guide-enjoy-reverse .guide-enjoy-content {
+  order: 1;
+}
+
+.guide-page .guide-enjoy-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 175px;
+  gap: 2px;
+}
+
+.guide-page .guide-enjoy-visual > span {
+  font-size: 57px;
+  line-height: 1.35;
+}
+
+.guide-page .guide-enjoy-visual small {
+  color: rgba(26, 78, 51, 0.72);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.guide-page .guide-enjoy-goal {
+  background: linear-gradient(135deg, #dff0e1, #b8dfc0);
+}
+
+.guide-page .guide-enjoy-player {
+  background: linear-gradient(135deg, #e1eff8, #b8d8ec);
+}
+
+.guide-page .guide-enjoy-tactics {
+  background: linear-gradient(135deg, #e8f0dc, #c8dfb7);
+}
+
+.guide-page .guide-enjoy-personality {
+  background: linear-gradient(135deg, #f8edd8, #f1d8a9);
+}
+
+.guide-page .guide-enjoy-support {
+  background: linear-gradient(135deg, #e2eaf7, #c3d4ee);
+}
+
+.guide-page .guide-enjoy-content {
+  min-width: 0;
+  padding: 19px 22px;
+}
+
+.guide-page .guide-enjoy-content h3 {
+  margin: 7px 0 9px;
+  color: var(--guide-green-dark);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.guide-page .guide-enjoy-content p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.guide-page .guide-enjoy-content p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   04：ルール解説
+======================================== */
+
+.guide-page .guide-rule-card {
+  margin-top: 19px;
+  padding: 20px;
+  border: 1px solid var(--guide-border);
+  border-radius: 12px;
+  background: #fbfdfb;
+}
+
+.guide-page .guide-rule-card > p {
+  margin: 7px 0 13px;
+  font-size: 13px;
+}
+
+.guide-page .guide-rule-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 16px 0;
+}
+
+.guide-page .guide-rule-fact {
+  padding: 15px;
+  border: 1px solid #dce8dd;
+  border-radius: 9px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.guide-page .guide-rule-fact-icon {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 29px;
+}
+
+.guide-page .guide-rule-fact strong {
+  display: block;
+  color: var(--guide-green-dark);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.guide-page .guide-rule-fact p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+.guide-page .guide-diagram-box {
+  margin-top: 17px;
+  padding: 17px;
+  border: 1px solid #d9e7dc;
+  border-radius: 10px;
+  background: #f3f8f3;
+}
+
+.guide-page .guide-diagram-box h4 {
+  margin: 0 0 13px;
+  color: var(--guide-green-dark);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.guide-page .guide-diagram-caption {
+  margin: 10px 0 0;
+  color: var(--guide-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.guide-page .guide-time-diagram {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.guide-page .guide-time-half,
+.guide-page .guide-time-break {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85px;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.guide-page .guide-time-half {
+  background: var(--guide-green);
+  color: #ffffff;
+}
+
+.guide-page .guide-time-break {
+  background: #e1ebf3;
+  color: var(--guide-blue-dark);
+}
+
+.guide-page .guide-time-half strong,
+.guide-page .guide-time-break strong {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.guide-page .guide-time-half span,
+.guide-page .guide-time-break span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.guide-page .guide-goal-diagram {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #e3f0e3;
+}
+
+.guide-page .guide-goal-frame {
+  position: relative;
+  flex: 0 0 145px;
+  height: 95px;
+  border: 5px solid #ffffff;
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.25) 0,
+      rgba(255, 255, 255, 0.25) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    #d5e8d8;
+}
+
+.guide-page .guide-goal-net {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(36, 92, 54, 0.2);
+}
+
+.guide-page .guide-goal-line {
+  position: absolute;
+  right: -8px;
+  top: -5px;
+  height: 105px;
+  border-right: 3px solid var(--guide-green-dark);
+}
+
+.guide-page .guide-goal-ball {
+  position: absolute;
+  top: 20px;
+  right: -16px;
+  font-size: 27px;
+}
+
+.guide-page .guide-goal-explanation {
+  min-width: 0;
+}
+
+.guide-page .guide-goal-explanation strong {
+  display: block;
+  color: var(--guide-green-dark);
+  font-size: 14px;
+}
+
+.guide-page .guide-goal-explanation p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.guide-page .guide-card-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.guide-page .guide-card-rule-item {
+  padding: 18px;
+  border: 1px solid #e3e7e2;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.guide-page .guide-yellow-card,
+.guide-page .guide-red-card {
+  width: 35px;
+  height: 49px;
+  margin: 0 auto 10px;
+  border-radius: 5px;
+  box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.15);
+  transform: rotate(5deg);
+}
+
+.guide-page .guide-yellow-card {
+  background: #f5d342;
+}
+
+.guide-page .guide-red-card {
+  background: #d94b45;
+}
+
+.guide-page .guide-card-rule-item strong {
+  display: block;
+  color: var(--guide-green-dark);
+  font-size: 14px;
+}
+
+.guide-page .guide-card-rule-item p {
+  margin: 6px 0 0;
+  font-size: 11px;
+}
+
+.guide-page .guide-offside-explanation {
+  padding: 16px 18px;
+  border-radius: 9px;
+  background: #edf5fb;
+}
+
+.guide-page .guide-offside-explanation h4 {
+  margin: 0 0 5px;
+  color: var(--guide-blue-dark);
+  font-size: 14px;
+}
+
+.guide-page .guide-offside-explanation p {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.guide-page .guide-offside-explanation ol {
+  margin: 0;
+  padding-left: 21px;
+  color: var(--guide-body);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.guide-page .guide-pitch-diagram {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 230px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.75) 49.7%,
+      rgba(255, 255, 255, 0.75) 50.3%,
+      transparent 50.3%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #83bd80 0,
+      #83bd80 16.66%,
+      #78b575 16.66%,
+      #78b575 33.32%
+    );
+}
+
+.guide-page .guide-pitch-half-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.guide-page .guide-pitch-center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 65px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.guide-page .guide-pitch-goal {
+  position: absolute;
+  top: 36%;
+  right: 0;
+  width: 17px;
+  height: 28%;
+  border: 2px solid #ffffff;
+  border-right: 0;
+}
+
+.guide-page .guide-pitch-offside-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 68%;
+  border-left: 2px dashed #ffef9b;
+}
+
+.guide-page .guide-player {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.guide-page .guide-player-blue {
+  background: #2878b8;
+}
+
+.guide-page .guide-player-red {
+  background: #c64b43;
+}
+
+.guide-page .guide-player-1 {
+  top: 44%;
+  left: 35%;
+}
+
+.guide-page .guide-player-2 {
+  top: 18%;
+  left: 72%;
+}
+
+.guide-page .guide-player-3 {
+  top: 67%;
+  left: 78%;
+}
+
+.guide-page .guide-player-4 {
+  top: 25%;
+  left: 55%;
+}
+
+.guide-page .guide-player-5 {
+  top: 60%;
+  left: 63%;
+}
+
+.guide-page .guide-player-6 {
+  top: 43%;
+  left: 86%;
+}
+
+.guide-page .guide-pitch-ball {
+  position: absolute;
+  top: 40%;
+  left: 43%;
+  font-size: 20px;
+}
+
+.guide-page .guide-offside-line-label {
+  position: absolute;
+  top: 5px;
+  left: 69%;
+  max-width: 120px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: rgba(16, 72, 43, 0.78);
+  color: #ffffff;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.guide-page .guide-rule-table td:first-child {
+  width: 26%;
+  white-space: nowrap;
+}
+
+.guide-page .guide-position-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 570px;
+  margin: 17px auto;
+  padding: 17px;
+  border-radius: 10px;
+  background: #e8f1e8;
+}
+
+.guide-page .guide-position-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 1.5fr;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.guide-page .guide-position-row > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.guide-page .guide-position-row strong {
+  color: var(--guide-green-dark);
+  font-size: 13px;
+}
+
+.guide-page .guide-position-row small {
+  color: var(--guide-muted);
+  font-size: 11px;
+}
+
+.guide-page .guide-position-fw > span {
+  background: #c65b4f;
+}
+
+.guide-page .guide-position-mf > span {
+  background: #2878b8;
+}
+
+.guide-page .guide-position-df > span {
+  background: #398b62;
+}
+
+.guide-page .guide-position-gk > span {
+  background: #c69a32;
+}
+
+.guide-page .guide-formation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 17px;
+}
+
+.guide-page .guide-formation-card {
+  padding: 13px;
+  border: 1px solid #dce8dd;
+  border-radius: 9px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.guide-page .guide-formation-card h4 {
+  margin: 0 0 9px;
+  color: var(--guide-green-dark);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.guide-page .guide-mini-pitch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 9px;
+  min-height: 190px;
+  padding: 10px 5px;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.5%,
+      rgba(255, 255, 255, 0.7) 49.5%,
+      rgba(255, 255, 255, 0.7) 50.5%,
+      transparent 50.5%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #82b97e 0,
+      #82b97e 20%,
+      #75ae72 20%,
+      #75ae72 40%
+    );
+}
+
+.guide-page .formation-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 3px;
+}
+
+.guide-page .formation-line i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: #2878b8;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.guide-page .formation-fw i {
+  background: #c64b43;
+}
+
+.guide-page .formation-mf i {
+  background: #2878b8;
+}
+
+.guide-page .formation-df i {
+  background: #155c35;
+}
+
+.guide-page .formation-gk i {
+  background: #e1b83e;
+}
+
+
+/* ========================================
+   05：もっと楽しむ
+======================================== */
+
+.guide-page .guide-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.guide-page .guide-more-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--guide-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 9px rgba(31, 82, 47, 0.045);
+}
+
+.guide-page .guide-more-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.guide-page .guide-more-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 112px;
+  gap: 1px;
+}
+
+.guide-page .guide-more-visual span {
+  font-size: 37px;
+  line-height: 1.4;
+}
+
+.guide-page .guide-more-visual small {
+  color: rgba(26, 78, 51, 0.72);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.guide-page .guide-more-history {
+  background: linear-gradient(135deg, #e0f0e2, #c1dfc7);
+}
+
+.guide-page .guide-more-match {
+  background: linear-gradient(135deg, #e1eff8, #b9d8ec);
+}
+
+.guide-page .guide-more-rival {
+  background: linear-gradient(135deg, #f7e9dc, #edc7aa);
+}
+
+.guide-page .guide-more-event {
+  background: linear-gradient(135deg, #e9f0dc, #cbdcb2);
+}
+
+.guide-page .guide-more-community {
+  background: linear-gradient(135deg, #e5eafa, #c9d5ef);
+}
+
+.guide-page .guide-more-body {
+  padding: 17px 19px 20px;
+}
+
+.guide-page .guide-more-body h3 {
+  margin: 7px 0 11px;
+  color: var(--guide-green-dark);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.guide-page .guide-more-body > p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.guide-page .guide-example {
+  margin-top: 13px;
+  padding: 13px 15px;
+  border: 1px solid #dce8dd;
+  border-radius: 8px;
+  background: #f5f9f5;
+}
+
+.guide-page .guide-example strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--guide-green-dark);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.guide-page .guide-example ul {
+  margin: 0;
+  padding-left: 19px;
+  color: var(--guide-body);
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.guide-page .guide-example li + li {
+  margin-top: 4px;
+}
+
+.guide-page .guide-post-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 7px;
+  padding: 11px 19px;
+  border-radius: 7px;
+  background: var(--guide-green);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.guide-page .guide-post-link:hover {
+  transform: translateY(-2px);
+  background: var(--guide-green-dark);
+  color: #ffffff;
+}
+
+.guide-page .guide-final-message {
+  margin-top: 24px;
+  padding: 25px 20px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #155c35, #287c50 65%, #2878b8);
+  color: #ffffff;
+  text-align: center;
+}
+
+.guide-page .guide-final-message > span {
+  display: block;
+  font-size: 35px;
+}
+
+.guide-page .guide-final-message h3 {
+  margin: 5px 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.guide-page .guide-final-message p {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+}
+
+
+/* ========================================
+   ページ下部
+======================================== */
+
+.guide-page .guide-bottom-navigation {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.guide-page .guide-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  padding: 12px 22px;
+  border: 1px solid var(--guide-green);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--guide-green-dark);
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.guide-page .guide-home-link:hover {
+  transform: translateY(-2px);
+  background: var(--guide-green);
+  color: #ffffff;
+}
+
+
+/* ========================================
+   右下固定：トップへ戻る
+======================================== */
+
+.guide-page .guide-back-to-top {
+  position: fixed;
+  z-index: 100;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: var(--guide-green-dark);
+  color: #ffffff;
+  box-shadow: 0 4px 13px rgba(20, 65, 37, 0.25);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.guide-page .guide-back-to-top:hover {
+  transform: translateY(-5px);
+  background: var(--guide-blue-dark);
+  color: #ffffff;
+}
+
+.guide-page .guide-back-to-top span {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.guide-page .guide-back-to-top small {
+  margin-top: 1px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   タブレット対応
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+  .guide-page .guide-contents-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guide-page .guide-country-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-page .guide-more-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-page .guide-grid-three {
+    gap: 12px;
+  }
+
+  .guide-page .guide-card-body {
+    padding: 14px;
+  }
+
+  .guide-page .guide-card-body h3 {
+    font-size: 15px;
+  }
+
+  .guide-page .guide-enjoy-card {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .guide-page .guide-enjoy-reverse {
+    grid-template-columns: minmax(0, 1fr) 180px;
+  }
+}
+
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+  .guide-page {
+    padding: 15px 11px 45px;
+    font-size: 14px;
+  }
+
+  .guide-page .guide-hero {
+    min-height: 215px;
+    padding: 25px 15px;
+    border-radius: 16px;
+  }
+
+  .guide-page .guide-hero h1 {
+    font-size: 31px;
+    letter-spacing: 1px;
+  }
+
+  .guide-page .guide-sp-only {
+    display: initial;
+  }
+
+  .guide-page .guide-hero-subtitle {
+    font-size: 16px;
+  }
+
+  .guide-page .guide-hero-description {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-hero-decoration-one {
+    left: 3%;
+    font-size: 40px;
+  }
+
+  .guide-page .guide-hero-decoration-two {
+    right: 1%;
+    font-size: 75px;
+  }
+
+  .guide-page .guide-hero-field {
+    right: -110px;
+    bottom: -125px;
+    transform: scale(0.8) rotate(-12deg);
+  }
+
+  .guide-page .guide-contents {
+    margin: 17px 0 23px;
+    padding: 17px 12px;
+    border-radius: 12px;
+  }
+
+  .guide-page .guide-contents-heading {
+    margin-bottom: 13px;
+  }
+
+  .guide-page .guide-contents-heading h2 {
+    font-size: 15px;
+  }
+
+  .guide-page .guide-contents-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .guide-page .guide-contents-card {
+    min-height: 125px;
+    padding: 12px 5px 9px;
+    border-radius: 9px;
+  }
+
+  .guide-page .guide-contents-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 105px;
+  }
+
+  .guide-page .guide-contents-icon {
+    margin-top: 8px;
+    font-size: 24px;
+  }
+
+  .guide-page .guide-contents-title {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-contents-description {
+    font-size: 9px;
+  }
+
+  .guide-page .guide-section {
+    margin-top: 22px;
+    padding: 17px 13px;
+    border-radius: 12px;
+  }
+
+  .guide-page .guide-section-heading {
+    gap: 11px;
+    margin-bottom: 15px;
+    padding-bottom: 13px;
+  }
+
+  .guide-page .guide-section-number {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    font-size: 22px;
+  }
+
+  .guide-page .guide-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .guide-page .guide-section-heading p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-section-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .guide-page .guide-intro {
+    margin-bottom: 17px;
+    padding: 12px 13px;
+  }
+
+  .guide-page .guide-intro p {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-subsection {
+    margin-top: 23px;
+  }
+
+  .guide-page .guide-subsection-heading {
+    gap: 8px;
+  }
+
+  .guide-page .guide-subsection-heading h3 {
+    font-size: 16px;
+  }
+
+  .guide-page .guide-subsection > p:not(.guide-sub-lead) {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-sub-lead {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-grid-three {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .guide-page .guide-info-card {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .guide-page .guide-card-visual {
+    min-height: 100%;
+  }
+
+  .guide-page .guide-visual-icon {
+    font-size: 34px;
+  }
+
+  .guide-page .guide-visual-caption {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .guide-page .guide-card-body {
+    padding: 12px;
+  }
+
+  .guide-page .guide-card-body h3 {
+    margin: 5px 0;
+    font-size: 14px;
+  }
+
+  .guide-page .guide-card-body h4 {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-card-body p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-detail-panel {
+    margin-top: 13px;
+    padding: 14px 12px;
+  }
+
+  .guide-page .guide-detail-heading {
+    gap: 9px;
+  }
+
+  .guide-page .guide-detail-heading h3 {
+    font-size: 14px;
+  }
+
+  .guide-page .guide-detail-heading p {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-detail-panel > p {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-table {
+    min-width: 430px;
+    font-size: 11px;
+  }
+
+  .guide-page .guide-table th,
+  .guide-page .guide-table td {
+    padding: 9px 10px;
+  }
+
+  .guide-page .guide-mini-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .guide-page .guide-mini-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    padding: 10px;
+  }
+
+  .guide-page .guide-mini-item > span {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 23px;
+  }
+
+  .guide-page .guide-mini-item strong {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-mini-item p {
+    margin-top: 1px;
+    font-size: 10px;
+  }
+
+  .guide-page .guide-check-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .guide-page .guide-check-item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .guide-page .guide-ending {
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 17px;
+    padding: 14px;
+  }
+
+  .guide-page .guide-ending-icon {
+    font-size: 26px;
+  }
+
+  .guide-page .guide-ending h3 {
+    font-size: 14px;
+  }
+
+  .guide-page .guide-ending p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-country-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .guide-page .guide-country-card {
+    padding: 11px;
+  }
+
+  .guide-page .guide-country-card p {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-competition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .guide-page .guide-competition-card {
+    padding: 12px;
+  }
+
+  .guide-page .guide-competition-card h4 {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-competition-card p {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-compare-grid {
+    grid-template-columns: minmax(0, 1fr) 25px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .guide-page .guide-compare-card {
+    min-height: 130px;
+    padding: 11px 7px;
+  }
+
+  .guide-page .guide-compare-card h4 {
+    font-size: 13px;
+  }
+
+  .guide-page .guide-compare-card p {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-compare-icon {
+    font-size: 25px;
+  }
+
+  .guide-page .guide-diagnosis-banner {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px;
+  }
+
+  .guide-page .guide-diagnosis-banner > div {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .guide-page .guide-diagnosis-banner h3 {
+    font-size: 14px;
+  }
+
+  .guide-page .guide-diagnosis-banner p {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-diagnosis-icon {
+    font-size: 34px;
+  }
+
+  .guide-page .guide-action-link {
+    width: 100%;
+    padding: 9px;
+  }
+
+  .guide-page .guide-enjoy-list {
+    gap: 11px;
+  }
+
+  .guide-page .guide-enjoy-card,
+  .guide-page .guide-enjoy-reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-page .guide-enjoy-reverse .guide-enjoy-visual,
+  .guide-page .guide-enjoy-reverse .guide-enjoy-content {
+    order: initial;
+  }
+
+  .guide-page .guide-enjoy-visual {
+    min-height: 100px;
+  }
+
+  .guide-page .guide-enjoy-visual > span {
+    font-size: 38px;
+  }
+
+  .guide-page .guide-enjoy-content {
+    padding: 13px;
+  }
+
+  .guide-page .guide-enjoy-content h3 {
+    font-size: 15px;
+  }
+
+  .guide-page .guide-enjoy-content p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-rule-card {
+    margin-top: 13px;
+    padding: 13px 11px;
+  }
+
+  .guide-page .guide-rule-card > p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-rule-facts {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .guide-page .guide-rule-fact {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .guide-page .guide-rule-fact-icon {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .guide-page .guide-rule-fact strong {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-rule-fact p {
+    margin-top: 1px;
+    font-size: 10px;
+  }
+
+  .guide-page .guide-diagram-box {
+    padding: 12px 9px;
+  }
+
+  .guide-page .guide-time-diagram {
+    gap: 5px;
+  }
+
+  .guide-page .guide-time-half,
+  .guide-page .guide-time-break {
+    min-height: 70px;
+    padding: 6px;
+  }
+
+  .guide-page .guide-time-half strong,
+  .guide-page .guide-time-break strong {
+    font-size: 13px;
+  }
+
+  .guide-page .guide-time-half span,
+  .guide-page .guide-time-break span {
+    font-size: 9px;
+  }
+
+  .guide-page .guide-goal-diagram {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .guide-page .guide-goal-frame {
+    align-self: center;
+  }
+
+  .guide-page .guide-goal-explanation strong {
+    font-size: 12px;
+  }
+
+  .guide-page .guide-goal-explanation p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-card-rule-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .guide-page .guide-card-rule-item {
+    padding: 13px;
+  }
+
+  .guide-page .guide-card-rule-item p {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-pitch-diagram {
+    height: 175px;
+  }
+
+  .guide-page .guide-player {
+    width: 21px;
+    height: 21px;
+    font-size: 8px;
+  }
+
+  .guide-page .guide-offside-line-label {
+    max-width: 90px;
+    font-size: 8px;
+  }
+
+  .guide-page .guide-position-diagram {
+    padding: 10px;
+  }
+
+  .guide-page .guide-position-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .guide-page .guide-position-row > span {
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  .guide-page .guide-position-row strong {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-position-row small {
+    grid-column: 2;
+    font-size: 9px;
+  }
+
+  .guide-page .guide-formation-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .guide-page .guide-formation-card {
+    padding: 11px;
+  }
+
+  .guide-page .guide-mini-pitch {
+    min-height: 150px;
+  }
+
+  .guide-page .guide-more-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .guide-page .guide-more-card:last-child {
+    grid-column: auto;
+  }
+
+  .guide-page .guide-more-visual {
+    min-height: 85px;
+  }
+
+  .guide-page .guide-more-visual span {
+    font-size: 30px;
+  }
+
+  .guide-page .guide-more-body {
+    padding: 13px;
+  }
+
+  .guide-page .guide-more-body h3 {
+    font-size: 15px;
+  }
+
+  .guide-page .guide-more-body > p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-example {
+    padding: 11px;
+  }
+
+  .guide-page .guide-example ul {
+    font-size: 10px;
+  }
+
+  .guide-page .guide-final-message {
+    padding: 19px 12px;
+  }
+
+  .guide-page .guide-final-message h3 {
+    font-size: 16px;
+  }
+
+  .guide-page .guide-final-message p {
+    font-size: 11px;
+  }
+
+  .guide-page .guide-back-to-top {
+    right: 12px;
+    bottom: 14px;
+    width: 47px;
+    height: 47px;
+  }
+
+  .guide-page .guide-back-to-top span {
+    font-size: 18px;
+  }
+
+  .guide-page .guide-home-link {
+    width: 100%;
+  }
+}
+
+
+/* ========================================
+   動きを控えたい利用者への配慮
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-page {
+    scroll-behavior: auto;
+  }
+
+  .guide-page *,
+  .guide-page *::before,
+  .guide-page *::after {
+    transition: none !important;
+  }
+}
+
+html:has(.guide-page) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.guide-page) {
+    scroll-behavior: auto;
+  }
+}
