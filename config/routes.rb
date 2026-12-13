@@ -20,6 +20,10 @@ Rails.application.routes.draw do
   resources :tweets
   root 'tweets#top'
 
-  resources :perfumes
+  resources :perfumes do
+    collection do
+      get :result
+    end
+  end
 
 end

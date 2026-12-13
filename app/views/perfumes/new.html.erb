@@ -1,44 +1,276 @@
-<%= form_for(@perfume, class: 'form-horizontal', role: 'form') do |f| %>
-    <div class="perfume-container">
-        <div class="col-12">
-            <p>Q1. スポーツ観戦では…</p>
-        </div>
-        <div class="col-6">
-            <%= f.radio_button :question1, "1", id: "custom_id1" %>
-            <label for="custom_id1">みんなで盛り上がりたい</label>
-            <%= f.radio_button :question1, "2", id: "custom_id2" %>
-            <label for="custom_id2">一人でリラックスしたい</label>
-        </div>
-        <div class="col-12">
-            <p>Q2. ワクワクするのは…</p>
-        </div> 
-        <div class="col-6">
-            <%= f.radio_button :question2, "1", id: "custom_id3" %>
-            <label for="custom_id3">強者の爽快な勝利！</label>
-            <%= f.radio_button :question2, "2", id: "custom_id4" %>
-            <label for="custom_id4">成長株の番狂わせ！</label>
-        </div>   
-        <div class="col-12">
-            <p>Q3. どんな人に惹かれる？</p>
-        </div>
-        <div class="col-6">
-            <%= f.radio_button :question3, "1", id: "custom_id5" %>
-            <label for="custom_id5">華やかでいつも目立つ人</label>
-            <%= f.radio_button :question3, "2", id: "custom_id6" %>
-            <label for="custom_id6">周囲を陰ながら支える、頼れる存在</label>
-        </div>
-    
-        <div class="col-12">
-            <p>Q4. どちらかというと…</p>
-        </div>
-        <div class="col-6">
-            <%= f.radio_button :question4, "1", id: "custom_id7" %>
-            <label for="custom_id7">熱血な人が好き</label>
-            <%= f.radio_button :question4, "2", id: "custom_id8" %>
-            <label for="custom_id8">クールな人が好き</label>
-        </div>
+
+<div data-controller="diagnosis">
+
+  <h1>推しチーム・選手診断</h1>
+
+  <p data-diagnosis-target="progress"></p>
+
+  <%= form_with url: perfumes_path, method: :post, data: { turbo: false } do %>
+
+    <!-- リーグ診断 -->
+
+    <div data-diagnosis-target="question">
+      <h3>リーグ診断 1 / 4</h3>
+      <p>Q1. どのくらいの頻度でサッカーを観たいですか？</p>
+
+      <label>
+        <input type="radio" name="question1" value="A" data-action="change->diagnosis#select">
+        数か月に1回くらい、気が向いたときに楽しみたい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question1" value="B" data-action="change->diagnosis#select">
+        月に1〜3回くらい、定期的に楽しみたい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question1" value="C" data-action="change->diagnosis#select">
+        毎週のように、日常的に楽しみたい
+      </label>
     </div>
-    <div class="sindanbotan">
-        <%= f.submit " 結果 " %>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>リーグ診断 2 / 4</h3>
+      <p>Q2. サッカーを観るなら、どんな楽しみ方が好みですか？</p>
+
+      <label>
+        <input type="radio" name="question2" value="A" data-action="change->diagnosis#select">
+        スタジアムや大勢の人と一緒に盛り上がりたい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question2" value="B" data-action="change->diagnosis#select">
+        一人でじっくり試合を楽しみたい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question2" value="C" data-action="change->diagnosis#select">
+        どちらの楽しみ方も好き
+      </label>
     </div>
-<% end %>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>リーグ診断 3 / 4</h3>
+      <p>Q3. 試合を観る時間帯は、どのくらい気になりますか？</p>
+
+      <label>
+        <input type="radio" name="question3" value="A" data-action="change->diagnosis#select">
+        できれば昼間から夜の早い時間帯に観たい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question3" value="B" data-action="change->diagnosis#select">
+        夜遅くなったり、深夜・早朝になったりしても気にならない
+      </label>
+    </div>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>リーグ診断 4 / 4</h3>
+      <p>Q4. サッカーの試合には、どんなことを期待しますか？</p>
+
+      <label>
+        <input type="radio" name="question4" value="A" data-action="change->diagnosis#select">
+        世界トップクラスの選手やチームによる、ハイレベルな戦い
+      </label><br>
+
+      <label>
+        <input type="radio" name="question4" value="B" data-action="change->diagnosis#select">
+        優勝を争うチーム同士の、白熱した競争
+      </label><br>
+
+      <label>
+        <input type="radio" name="question4" value="C" data-action="change->diagnosis#select">
+        強豪に挑むチームや、思いがけない番狂わせ
+      </label><br>
+
+      <label>
+        <input type="radio" name="question4" value="D" data-action="change->diagnosis#select">
+        国を代表する選手たちが集まる、特別な試合
+      </label>
+    </div>
+
+    <!-- チーム診断 -->
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>チーム診断 1 / 3</h3>
+      <p>Q5. どんなチームを応援したくなりますか？</p>
+
+      <label>
+        <input type="radio" name="question5" value="A" data-action="change->diagnosis#select">
+        やっぱり強いチーム！勝利を重ねる姿が見たい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question5" value="B" data-action="change->diagnosis#select">
+        強豪に立ち向かうチーム！大きな番狂わせに期待したい
+      </label><br>
+
+      <label>
+        <input type="radio" name="question5" value="C" data-action="change->diagnosis#select">
+        今は発展途上でも、成長していく姿を見守りたい
+      </label>
+    </div>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>チーム診断 2 / 3</h3>
+      <p>Q6. どんな試合展開にワクワクしますか？</p>
+
+      <label>
+        <input type="radio" name="question6" value="A" data-action="change->diagnosis#select">
+        次々とゴールが決まる、華やかな試合！
+      </label><br>
+
+      <label>
+        <input type="radio" name="question6" value="B" data-action="change->diagnosis#select">
+        最後まで勝敗が分からない、ハラハラする試合！
+      </label><br>
+
+      <label>
+        <input type="radio" name="question6" value="C" data-action="change->diagnosis#select">
+        相手を圧倒する、見ていて気持ちのいい試合！
+      </label><br>
+
+      <label>
+        <input type="radio" name="question6" value="D" data-action="change->diagnosis#select">
+        苦しい展開から最後に逆転する、ドラマチックな試合！
+      </label>
+    </div>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>チーム診断 3 / 3</h3>
+      <p>Q7. どんな選手やチームに惹かれますか？</p>
+
+      <label>
+        <input type="radio" name="question7" value="A" data-action="change->diagnosis#select">
+        世界的なスター選手がいる
+      </label><br>
+
+      <label>
+        <input type="radio" name="question7" value="B" data-action="change->diagnosis#select">
+        若い選手がどんどん成長している
+      </label><br>
+
+      <label>
+        <input type="radio" name="question7" value="C" data-action="change->diagnosis#select">
+        地域やファンとのつながりが強い
+      </label>
+    </div>
+
+    <!-- 選手診断 -->
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>選手診断 1 / 4</h3>
+      <p>Q8. どんな活躍をする選手に惹かれますか？</p>
+
+      <label>
+        <input type="radio" name="question8" value="A" data-action="change->diagnosis#select">
+        ゴールを決めて、チームを勝利に導く選手
+      </label><br>
+
+      <label>
+        <input type="radio" name="question8" value="B" data-action="change->diagnosis#select">
+        華麗なパスやテクニックで、チャンスを演出する選手
+      </label><br>
+
+      <label>
+        <input type="radio" name="question8" value="C" data-action="change->diagnosis#select">
+        相手の攻撃を食い止め、チームを支える選手
+      </label><br>
+
+      <label>
+        <input type="radio" name="question8" value="D" data-action="change->diagnosis#select">
+        走り続け、攻守のあらゆる場面で貢献する選手
+      </label>
+    </div>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>選手診断 2 / 4</h3>
+      <p>Q9. どんなプレーを見るとワクワクしますか？</p>
+
+      <label>
+        <input type="radio" name="question9" value="A" data-action="change->diagnosis#select">
+        華麗なドリブルや鮮やかなテクニック
+      </label><br>
+
+      <label>
+        <input type="radio" name="question9" value="B" data-action="change->diagnosis#select">
+        豪快なシュートや力強いプレー
+      </label><br>
+
+      <label>
+        <input type="radio" name="question9" value="C" data-action="change->diagnosis#select">
+        相手の隙を突く、頭脳的なプレー
+      </label><br>
+
+      <label>
+        <input type="radio" name="question9" value="D" data-action="change->diagnosis#select">
+        身体を張った守備や最後まで諦めないプレー
+      </label>
+    </div>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>選手診断 3 / 4</h3>
+      <p>Q10. どんな選手を応援したくなりますか？</p>
+
+      <label>
+        <input type="radio" name="question10" value="A" data-action="change->diagnosis#select">
+        世界中に知られているスーパースター
+      </label><br>
+
+      <label>
+        <input type="radio" name="question10" value="B" data-action="change->diagnosis#select">
+        今まさに注目を集めている人気選手
+      </label><br>
+
+      <label>
+        <input type="radio" name="question10" value="C" data-action="change->diagnosis#select">
+        まだ知名度は高くないけれど、実力のある選手
+      </label><br>
+
+      <label>
+        <input type="radio" name="question10" value="D" data-action="change->diagnosis#select">
+        派手さはなくても、チームに欠かせない選手
+      </label>
+    </div>
+
+    <div data-diagnosis-target="question" hidden>
+      <h3>選手診断 4 / 4</h3>
+      <p>Q11. あなたが選手を好きになるきっかけは？</p>
+
+      <label>
+        <input type="radio" name="question11" value="A" data-action="change->diagnosis#select">
+        顔立ちやファッションなど、見た目が好み
+      </label><br>
+
+      <label>
+        <input type="radio" name="question11" value="B" data-action="change->diagnosis#select">
+        明るく親しみやすいキャラクター
+      </label><br>
+
+      <label>
+        <input type="radio" name="question11" value="C" data-action="change->diagnosis#select">
+        クールで落ち着いた雰囲気
+      </label><br>
+
+      <label>
+        <input type="radio" name="question11" value="D" data-action="change->diagnosis#select">
+        真面目で努力家な姿勢
+      </label>
+    </div>
+
+    <div>
+      <button type="button"
+        data-diagnosis-target="back"
+        data-action="click->diagnosis#back">
+        戻る
+      </button>
+
+      <button type="button"
+        data-diagnosis-target="next"
+        data-action="click->diagnosis#next">
+        次へ
+      </button>
+    </div>
+
+  <% end %>
+</div>

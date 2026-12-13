@@ -1,0 +1,184 @@
+
+/* 診断結果画面 */
+.diagnosis-result {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 40px;
+  color: #26352b;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(30, 70, 40, 0.10);
+}
+
+.diagnosis-title {
+  margin-bottom: 45px;
+  padding-bottom: 20px;
+  color: #245c38;
+  font-size: 30px;
+  text-align: center;
+  border-bottom: 3px solid #dcebdc;
+}
+
+.diagnosis-section {
+  margin-bottom: 50px;
+}
+
+.diagnosis-section h2 {
+  margin-bottom: 25px;
+  padding-left: 15px;
+  color: #245c38;
+  font-size: 23px;
+  border-left: 5px solid #65a878;
+}
+
+.diagnosis-team-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.diagnosis-team-card,
+.diagnosis-player-card {
+  overflow: hidden;
+  background: #f7faf7;
+  border: 1px solid #dce9dd;
+  border-radius: 15px;
+}
+
+.diagnosis-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  color: #8a9c8e;
+  background: #e8f0e8;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.diagnosis-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.diagnosis-card-info {
+  padding: 20px;
+}
+
+.diagnosis-number {
+  color: #6b9274;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.diagnosis-card-info h3 {
+  margin: 10px 0;
+  color: #263d2d;
+  font-size: 20px;
+}
+
+.diagnosis-league {
+  margin: 0;
+  color: #64766a;
+  font-size: 14px;
+}
+
+.diagnosis-player-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.diagnosis-player-image {
+  aspect-ratio: 4 / 3;
+  height: 100%;
+}
+
+.diagnosis-again {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.diagnosis-again a {
+  display: inline-block;
+  padding: 14px 35px;
+  color: #ffffff;
+  background: #34794b;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.diagnosis-again a:hover {
+  background: #245c38;
+}
+
+/* スマートフォン */
+@media (max-width: 700px) {
+  .diagnosis-result {
+    margin: 20px 12px;
+    padding: 22px 16px;
+  }
+
+  .diagnosis-title {
+    font-size: 24px;
+  }
+
+  .diagnosis-team-list {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnosis-player-card {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnosis-player-image {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+/* 診断結果から投稿へのリンク */
+.diagnosis-post-link {
+  margin-top: 16px;
+}
+
+.diagnosis-link-button {
+  display: inline-block;
+  padding: 9px 18px;
+  background-color: #287a45;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.diagnosis-link-button:hover {
+  background-color: #1d5c34;
+}
+
+.diagnosis-post-link p {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* 診断結果の共通解説 */
+.diagnosis-explanation {
+  margin-top: 35px;
+  padding: 24px;
+  background-color: #f3f8f3;
+  border-radius: 12px;
+  line-height: 1.9;
+}
+
+.diagnosis-explanation p {
+  margin-bottom: 12px;
+}
+

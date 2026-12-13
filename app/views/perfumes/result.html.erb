@@ -1,0 +1,95 @@
+
+<div class="diagnosis-result">
+  <h1 class="diagnosis-title">あなたにおすすめのチーム・選手</h1>
+
+  <section class="diagnosis-section">
+    <h2>おすすめのチーム</h2>
+
+    <div class="diagnosis-team-list">
+      <% @diagnosis[:selected_teams].each_with_index do |team, index| %>
+        <article class="diagnosis-team-card">
+          <div class="diagnosis-image-placeholder">
+            <% if team[:image].present? %>
+              <%= image_tag team[:image], alt: team[:name] %>
+            <% else %>
+              <span>TEAM IMAGE</span>
+            <% end %>
+          </div>
+
+          <div class="diagnosis-card-info">
+            <span class="diagnosis-number">TEAM <%= index + 1 %></span>
+            <h3><%= team[:name] %></h3>
+            <p class="diagnosis-league"><%= team[:league] %></p>
+
+            <div class="diagnosis-post-link">
+              <% post = @team_posts[index] %>
+              <% if post.present? %>
+                <%= link_to "投稿詳細を見る", tweet_path(post), class: "diagnosis-link-button" %>
+              <% else %>
+                <p>詳細ページは作られていませんでした。</p>
+                <%= link_to "投稿一覧を見る", tweets_path, class: "diagnosis-link-button" %>
+              <% end %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="diagnosis-section">
+    <h2>あなたにおすすめの選手</h2>
+
+    <% if @diagnosis[:selected_player].present? %>
+      <article class="diagnosis-player-card">
+        <div class="diagnosis-image-placeholder diagnosis-player-image">
+          <% if @diagnosis[:selected_player][:image].present? %>
+            <%= image_tag @diagnosis[:selected_player][:image],
+                alt: @diagnosis[:selected_player][:name] %>
+          <% else %>
+            <span>PLAYER IMAGE</span>
+          <% end %>
+        </div>
+
+        <div class="diagnosis-card-info">
+          <span class="diagnosis-number">RECOMMENDED PLAYER</span>
+          <h3><%= @diagnosis[:selected_player][:name] %></h3>
+          <p class="diagnosis-league">
+            所属：<%= @diagnosis[:selected_player][:team] %>
+          </p>
+
+          <div class="diagnosis-post-link">
+            <% if @player_post.present? %>
+              <%= link_to "投稿詳細を見る", tweet_path(@player_post), class: "diagnosis-link-button" %>
+            <% else %>
+              <p>詳細ページは作られていませんでした。</p>
+              <%= link_to "投稿一覧を見る", tweets_path, class: "diagnosis-link-button" %>
+            <% end %>
+          </div>
+        </div>
+      </article>
+    <% else %>
+      <p>おすすめの選手を選出できませんでした。</p>
+    <% end %>
+  </section>
+
+  <section class="diagnosis-section diagnosis-explanation">
+    <h2>診断結果について</h2>
+
+    <p>
+      この診断では、サッカー観戦の頻度やスタイル、試合に求めるもの、
+      好みのプレースタイルなど、11の質問への回答をもとに、
+      あなたにおすすめのリーグ・チーム・選手を選出しています。
+    </p>
+
+    <p>
+      今回の結果をきっかけに、これまで知らなかったリーグやチーム、
+      選手にも目を向けてみてください。
+      新しいサッカーの楽しみ方が見つかるかもしれません。
+    </p>
+  </section>
+
+  <div class="diagnosis-again">
+    <%= link_to "もう一度診断する", new_perfume_path %>
+  </div>
+</div>
+
