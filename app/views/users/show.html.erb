@@ -1,26 +1,112 @@
-<div class="mypage">
-  <h1>マイページ</h1>
 
-  <%= link_to "新規投稿", new_tweet_path %>
+<div class="users-show-page">
+  <div class="users-show-container">
 
-  <p>名前 : <%= @user.name %></p>
-    <p>メールアドレス : <%= @user.email %></p>
-    <p>プロフィール : <%= @user.profile %></p>
+    <!-- ページタイトル -->
+    <div class="users-show-header">
+      <div class="users-show-avatar">
+        <div class="users-show-avatar-head"></div>
+        <div class="users-show-avatar-body"></div>
+      </div>
 
+      <div class="users-show-header-text">
+        <h1 class="users-show-title">マイページ</h1>
+        <p>あなたのプロフィールと投稿を確認できます</p>
+      </div>
+    </div>
+
+    <!-- プロフィール -->
+    <div class="users-show-profile">
+
+      <h2 class="users-show-section-title">プロフィール</h2>
+
+      <div class="users-show-profile-grid">
+
+        <div class="users-show-profile-item">
+          <span class="users-show-label">ユーザー名</span>
+          <p><%= @user.name %></p>
+        </div>
+
+        <div class="users-show-profile-item">
+          <span class="users-show-label">メールアドレス</span>
+          <p><%= @user.email %></p>
+        </div>
+
+        <div class="users-show-profile-item users-show-profile-description">
+          <span class="users-show-label">プロフィール</span>
+          <p><%= @user.profile %></p>
+        </div>
+
+      </div>
+
+      <% if current_user.id == @user.id %>
+        <div class="users-show-edit">
+          <%= link_to "プロフィールを編集する", edit_user_registration_path, class: "users-show-edit-button" %>
+        </div>
+      <% end %>
+
+    </div>
+
+    <!-- 新規投稿ボタン -->
     <% if current_user.id == @user.id %>
-    <%= link_to "編集する", edit_user_registration_path %>
+      <div class="users-show-actions">
+        <%= link_to "＋ 新規投稿", new_tweet_path, class: "users-show-new-button" %>
+      </div>
     <% end %>
 
-    <h2>ユーザーの投稿一覧</h2>
-    <% @user.tweets.each do |t| %>
-        <%= t.user.name %>
-        <h3><%= link_to t.name, tweet_path(t) %></h3>
-        <% if t.image.attached? %>
-            <%= image_tag t.image, width: 200 %>
-        <% end %>
-        <p><%= t.about %></p>
-    <% end %>
+    <!-- 投稿一覧 -->
+    <div class="users-show-posts">
 
-  <%= link_to "投稿一覧に戻る", tweets_path %>
-  <%= link_to "トップページに戻る", root_path %>
+      <div class="users-show-posts-header">
+        <h2 class="users-show-section-title">ユーザーの投稿一覧</h2>
+        <span class="users-show-posts-subtitle">MY POSTS</span>
+      </div>
+
+      <% if @user.tweets.any? %>
+
+        <div class="users-show-post-grid">
+
+          <% @user.tweets.each do |t| %>
+            <%= link_to tweet_path(t), class: "users-show-post" do %>
+
+              <p class="users-show-post-author">
+                <%= t.user.name %>
+              </p>
+
+              <h3>
+                <%= t.name %>
+              </h3>
+
+              <% if t.image.attached? %>
+                <div class="users-show-post-image">
+                  <%= image_tag t.image, width: 200 %>
+                </div>
+              <% end %>
+
+              <p class="users-show-post-about">
+                <%= t.about %>
+              </p>
+
+            <% end %>
+          <% end %>
+
+        </div>
+
+      <% else %>
+
+        <p class="users-show-empty">
+          まだ投稿がありません。
+        </p>
+
+      <% end %>
+
+    </div>
+
+    <!-- 下部リンク -->
+    <div class="users-show-bottom-links">
+      <%= link_to "投稿一覧に戻る", tweets_path, class: "users-show-bottom-link" %>
+      <%= link_to "トップページに戻る", root_path, class: "users-show-bottom-link" %>
+    </div>
+
+  </div>
 </div>

@@ -1,114 +1,180 @@
-<h1>投稿を編集</h1>
 
-<h2><%= @tweet.post_type %>の編集</h2>
+<div class="tweets-new-page tweets-edit-page">
+  <div class="new-container">
 
-<!-- エラーメッセージ -->
-<% if @tweet.errors.any? %>
-    <ul>
-        <% @tweet.errors.full_messages.each do |message| %>
+    <!-- ページタイトル -->
+    <div class="new-heading">
+      <span class="new-eyebrow">SOCCER COMMUNITY</span>
+      <h1>投稿を編集</h1>
+      <p>投稿内容を確認し、必要な項目を修正してください。</p>
+    </div>
+
+    <!-- 現在の投稿タイプ -->
+    <div class="selected-type-heading">
+      <span class="selected-type-label">POST CATEGORY</span>
+      <h2><%= @tweet.post_type %>の投稿を編集</h2>
+      <p>投稿タイプは変更できません。</p>
+    </div>
+
+    <!-- エラーメッセージ -->
+    <% if @tweet.errors.any? %>
+      <div class="new-error-messages">
+        <p class="error-heading">入力内容を確認してください</p>
+        <ul>
+          <% @tweet.errors.full_messages.each do |message| %>
             <li><%= message %></li>
-        <% end %>
-    </ul>
-<% end %>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
 
-<%= form_with model: @tweet do |f| %>
+    <%= form_with model: @tweet, class: "new-post-form" do |f| %>
 
-    <!-- 投稿タイプを保存 -->
-    <%= f.hidden_field :post_type %>
+      <!-- 投稿タイプを維持 -->
+      <%= f.hidden_field :post_type %>
 
-    <!-- 選手投稿 -->
-    <% if @tweet.post_type == "選手" %>
+      <!-- 選手投稿 -->
+      <% if @tweet.post_type == "選手" %>
 
-        <div>
-            <%= f.label :name, "選手名" %>
-            <%= f.text_field :name %>
-        </div>
-
-        <div>
-            <%= f.label :belong_to, "所属チーム" %>
-            <%= f.text_field :belong_to %>
-        </div>
-
-        <% if @tweet.image.attached? %>
-            <p>現在の画像：</p>
-            <%= image_tag @tweet.image, width: 200 %>
-        <% end %>
-
-        <div>
-            <%= f.label :image, "画像" %>
-            <%= f.file_field :image %>
-        </div>
-
-    <!-- チーム投稿 -->
-    <% elsif @tweet.post_type == "チーム" %>
-
-        <div>
-            <%= f.label :name, "チーム名" %>
-            <%= f.text_field :name %>
-        </div>
-
-        <div>
-            <%= f.label :belong_to, "所属リーグ" %>
-            <%= f.text_field :belong_to %>
-        </div>
-
-        <% if @tweet.image.attached? %>
-            <p>現在の画像：</p>
-            <%= image_tag @tweet.image, width: 200 %>
-        <% end %>
-
-        <div>
-            <%= f.label :image, "画像" %>
-            <%= f.file_field :image %>
-        </div>
-
-    <!-- 試合投稿 -->
-    <% elsif @tweet.post_type == "試合" %>
-
-        <div>
-            <%= f.label :name, "対戦カード" %>
+        <div class="form-section">
+          <div class="form-field">
+            <%= f.label :name, "選手名", class: "form-label" %>
             <%= f.text_field :name,
+                class: "form-input" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :belong_to, "所属チーム", class: "form-label" %>
+            <%= f.text_field :belong_to,
+                class: "form-input" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :image, "画像", class: "form-label" %>
+
+            <% if @tweet.image.attached? %>
+              <div class="current-image-area">
+                <p class="form-help">現在の画像</p>
+                <%= image_tag @tweet.image, class: "current-image" %>
+              </div>
+            <% end %>
+
+            <%= f.file_field :image, class: "form-file" %>
+            <p class="form-help">新しい画像を選択すると画像を変更できます。</p>
+          </div>
+        </div>
+
+      <!-- チーム投稿 -->
+      <% elsif @tweet.post_type == "チーム" %>
+
+        <div class="form-section">
+          <div class="form-field">
+            <%= f.label :name, "チーム名", class: "form-label" %>
+            <%= f.text_field :name,
+                class: "form-input" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :belong_to, "所属リーグ", class: "form-label" %>
+            <%= f.text_field :belong_to,
+                class: "form-input" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :image, "画像", class: "form-label" %>
+
+            <% if @tweet.image.attached? %>
+              <div class="current-image-area">
+                <p class="form-help">現在の画像</p>
+                <%= image_tag @tweet.image, class: "current-image" %>
+              </div>
+            <% end %>
+
+            <%= f.file_field :image, class: "form-file" %>
+            <p class="form-help">新しい画像を選択すると画像を変更できます。</p>
+          </div>
+        </div>
+
+      <!-- 試合投稿 -->
+      <% elsif @tweet.post_type == "試合" %>
+
+        <div class="form-section">
+          <div class="form-field">
+            <%= f.label :name, "対戦カード", class: "form-label" %>
+            <%= f.text_field :name,
+                class: "form-input",
                 placeholder: "日本 vs スペイン" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :year, "大会の開催年", class: "form-label" %>
+            <%= f.number_field :year,
+                class: "form-input" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :competition, "大会名", class: "form-label" %>
+            <%= f.text_field :competition,
+                class: "form-input" %>
+          </div>
         </div>
 
-        <div>
-            <%= f.label :year, "大会の開催年" %>
-            <%= f.number_field :year %>
+      <% end %>
+
+      <!-- 全投稿共通 -->
+      <div class="form-section common-form-section">
+
+        <div class="form-field">
+          <%= f.label :about, "紹介・おすすめポイント", class: "form-label" %>
+          <%= f.text_area :about,
+              class: "form-textarea" %>
+          <p class="form-help">
+            初めてサッカーを見る人にも伝わるように、自由に紹介してみましょう。
+          </p>
         </div>
 
-        <div>
-            <%= f.label :competition, "大会名" %>
-            <%= f.text_field :competition %>
+        <div class="form-field">
+          <%= f.label :youtube_url, "YouTube URL", class: "form-label" %>
+          <%= f.text_field :youtube_url,
+              class: "form-input",
+              placeholder: "https://www.youtube.com/..." %>
+          <p class="form-help">
+            関連する動画があればURLを掲載できます。
+          </p>
         </div>
+
+      </div>
+
+      <!-- タグ -->
+      <div class="form-section tag-form-section">
+        <h3 class="form-label tag-heading">タグ</h3>
+        <p class="form-help tag-description">
+          投稿に関連するタグを選択してください。複数選択できます。
+        </p>
+
+        <div class="tag-list">
+          <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+            <div class="tag-item">
+              <%= tag.label class: "tag-checkbox" do %>
+                <%= tag.check_box class: "tag-input" %>
+                <span class="tag-name"><%= tag.text %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- 更新ボタン -->
+      <div class="form-submit-area">
+        <%= f.submit "変更を保存する", class: "submit-button" %>
+      </div>
 
     <% end %>
 
-    <!-- 全投稿共通 -->
-    <div>
-        <%= f.label :about, "紹介・おすすめポイント" %>
-        <%= f.text_area :about %>
+    <!-- 一覧に戻る -->
+    <div class="back-link-area">
+      <%= link_to "← 投稿一覧に戻る", tweets_path, class: "back-link" %>
     </div>
 
-    <div>
-        <%= f.label :youtube_url, "YouTube URL" %>
-        <%= f.text_field :youtube_url, size: 60 %>
-    </div>
-
-    <div class='form-group'>
-        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
-            <div class='form-check'>
-                <%= tag.label class: 'form-check-label' do %>
-                    <%= tag.check_box class: 'form-check-input' %>
-                    <%= tag.text %>
-                <% end %>
-            </div>
-        <% end %>
-    </div>
-
-    <div>
-        <%= f.submit "更新する" %>
-    </div>
-
-<% end %>
-
-<%= link_to "一覧に戻る", tweets_path %>
+  </div>
+</div>

@@ -1,12 +1,26 @@
+
 /*
  * This is a manifest file that'll be compiled into application.css.
  *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * With Propshaft, assets are served efficiently without preprocessing steps.
  */
 
- @import "diagnosis_result.css";
+@import "diagnosis_result.css";
+@import "users_show.css";
+
+@import "registrations_new.css";
+@import "sessions_new.css";
+
+@import "tweets_new.css";
+@import "tweets_edit.css";
+
+@import "diagnosis_start.css";
+@import "diagnosis.css";
+
+@import "tweets_guide.css";
+@import "tweets_index.css";
+@import "tweets_show.css";
+@import "tweets_top.css";
+
+/* 全ページ共通ヘッダー */
+@import "header.css";

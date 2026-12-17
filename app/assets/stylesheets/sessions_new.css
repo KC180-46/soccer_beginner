@@ -1,0 +1,151 @@
+
+/* =====================================
+   ログイン画面
+===================================== */
+
+.sessions-new-page {
+  background-color: #ffffff;
+  color: #333333;
+  min-height: 80vh;
+  padding: 35px 15px;
+}
+
+.sessions-new-page .sessions-new-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  background-color: #f8fbff;
+  border: 3px solid #7b9fc9;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(30, 70, 120, 0.06);
+}
+
+.sessions-new-page .sessions-new-title {
+  color: #333333;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: left;
+  margin: 0 0 5px;
+}
+
+.sessions-new-page .sessions-new-subtitle {
+  color: #777777;
+  font-size: 12px;
+  margin: 0 0 23px;
+}
+
+.sessions-new-page .sessions-new-form {
+  width: 100%;
+}
+
+.sessions-new-page .sessions-new-field {
+  margin-bottom: 17px;
+}
+
+.sessions-new-page .sessions-new-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #444444;
+  margin-bottom: 6px;
+}
+
+.sessions-new-page .sessions-new-field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 2px solid #aab8c9;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.sessions-new-page .sessions-new-field input:focus {
+  border-color: #3979bd;
+  box-shadow: 0 0 0 2px rgba(57, 121, 189, 0.12);
+}
+
+/* ログイン状態の保持 */
+
+.sessions-new-page .sessions-new-remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #444444;
+}
+
+.sessions-new-page .sessions-new-remember input {
+  accent-color: #285b91;
+}
+
+.sessions-new-page .sessions-new-remember label {
+  cursor: pointer;
+}
+
+/* ログインボタン */
+
+.sessions-new-page .sessions-new-actions {
+  margin-top: 22px;
+}
+
+.sessions-new-page .sessions-new-actions input {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 2px solid #285b91;
+  border-radius: 7px;
+  background-color: #285b91;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sessions-new-page .sessions-new-actions input:hover {
+  background-color: #1d456f;
+  border-color: #1d456f;
+}
+
+/* 下部リンク */
+
+.sessions-new-page .sessions-new-links {
+  border-top: 2px solid #aabed5;
+  margin-top: 22px;
+  padding-top: 15px;
+  font-size: 12px;
+}
+
+.sessions-new-page .sessions-new-links a {
+  color: #285b91;
+  text-decoration: none;
+}
+
+.sessions-new-page .sessions-new-links a:hover {
+  color: #1d456f;
+  text-decoration: underline;
+}
+
+
+/* スマートフォン */
+
+@media screen and (max-width: 600px) {
+  .sessions-new-page {
+    padding: 22px 13px;
+  }
+
+  .sessions-new-page .sessions-new-container {
+    padding: 22px 18px;
+  }
+
+  .sessions-new-page .sessions-new-title {
+    font-size: 22px;
+  }
+}

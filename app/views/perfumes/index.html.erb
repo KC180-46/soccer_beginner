@@ -1,2 +1,60 @@
-<h1>推しチーム・選手診断スタート</h1>
-<%= link_to "診断を始める", new_perfume_path, class: "link" %>
+
+<div class="diagnosis-start-page">
+  <div class="diagnosis-start-container">
+
+    <div class="diagnosis-start-label">
+      ⚽ SOCCER DIAGNOSIS ⚽
+    </div>
+
+    <div class="diagnosis-start-content">
+
+      <p class="diagnosis-start-subtitle">
+        あなたの「好き」が見つかる！
+      </p>
+
+      <h1 class="diagnosis-start-title">
+        推しチーム・選手診断
+      </h1>
+
+      <div class="diagnosis-start-description">
+        <p>
+          まだ応援したいチームが決まっていない。
+          気になる選手を見つけたいけれど、
+          誰に注目すればいいかわからない。
+        </p>
+
+        <p>
+          そんなあなたにぴったりの診断です！
+          <br>
+          11個の質問に答えるだけで、
+          あなたの好みに合ったチームと選手をご紹介します。
+        </p>
+      </div>
+
+      <div class="diagnosis-start-highlight">
+        新しいお気に入りを見つけてみよう！
+      </div>
+
+      <div class="diagnosis-start-button-area">
+        <%= link_to new_perfume_path, class: "diagnosis-start-button" do %>
+          <span class="diagnosis-button-ball">⚽</span>
+          <span>診断を始める！</span>
+          <span class="diagnosis-button-arrow">➜</span>
+        <% end %>
+      </div>
+
+      <p class="diagnosis-start-time">
+        ✦ 全11問 ・ 所要時間 約2〜3分 ✦
+      </p>
+
+      <p class="diagnosis-start-note">
+        ※診断結果はあくまでおすすめのヒントです。
+        実際に試合を観たり、選手を知ったりしながら、
+        あなただけの「推し」を見つけてください。
+      </p>
+
+    </div>
+  </div>
+</div>
+
+

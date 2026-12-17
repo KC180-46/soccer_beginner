@@ -1,0 +1,238 @@
+
+/* =================================
+   診断中画面：コンパクト版
+================================= */
+
+[data-controller="diagnosis"] {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 680px;
+  margin: 12px auto;
+  padding: 14px 22px;
+  background: #ffffff;
+  border: 3px solid #efa4be;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 #e9b0c5;
+  text-align: center;
+  color: #45434a;
+}
+
+/* タイトル */
+[data-controller="diagnosis"] > h1 {
+  margin: 0 0 7px;
+  color: #c9678d;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* 進捗表示 */
+[data-controller="diagnosis"] > p[data-diagnosis-target="progress"] {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 17px;
+  color: #528ba5;
+  background: #e7f5fa;
+  border: 2px solid #b9dce9;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* 質問カード */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"]:not([hidden]) {
+  padding: 13px 18px;
+  background: #fff3f7;
+  border: 2px solid #efa4be;
+  border-radius: 14px;
+  text-align: left;
+}
+
+/* 質問番号 */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] h3 {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 5px 13px;
+  color: #ffffff;
+  background: #d982a3;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 質問文 */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] p {
+  margin: 0 0 11px;
+  color: #45434a;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+/* 選択肢 */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 7px;
+  padding: 9px 12px;
+  color: #45434a;
+  background: #ffffff;
+  border: 2px solid #b9dce9;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] label:last-of-type {
+  margin-bottom: 0;
+}
+
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] label:hover {
+  background: #e7f5fa;
+  border-color: #679eb5;
+}
+
+/* ラジオボタン */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] input[type="radio"] {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #d982a3;
+  cursor: pointer;
+}
+
+/* 選択済み */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] label:has(input:checked) {
+  background: #fce5ee;
+  border-color: #d982a3;
+  color: #a84f73;
+}
+
+/* HTML内の改行 */
+[data-controller="diagnosis"] form [data-diagnosis-target="question"] br {
+  display: none;
+}
+
+/* 戻る・次へボタン */
+[data-controller="diagnosis"] form > div:last-child {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 13px;
+}
+
+[data-controller="diagnosis"] form > div:last-child button {
+  min-width: 120px;
+  padding: 9px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* 戻る */
+[data-controller="diagnosis"] form > div:last-child button:first-child {
+  color: #528ba5;
+  background: #ffffff;
+  border: 2px solid #8fc4d8;
+}
+
+[data-controller="diagnosis"] form > div:last-child button:first-child:hover {
+  background: #e7f5fa;
+}
+
+/* 次へ・診断する */
+[data-controller="diagnosis"] form > div:last-child button:last-child {
+  color: #ffffff;
+  background: #e47fa5;
+  border: 2px solid #cf638c;
+  box-shadow: 0 3px 0 #bd527b;
+}
+
+[data-controller="diagnosis"] form > div:last-child button:last-child:hover {
+  background: #cf638c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #a9446b;
+}
+
+[data-controller="diagnosis"] form > div:last-child button:active {
+  transform: translateY(2px);
+}
+
+[data-controller="diagnosis"] form > div:last-child button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* hidden属性を維持 */
+[data-controller="diagnosis"] [hidden] {
+  display: none !important;
+}
+
+/* スマートフォン */
+@media (max-width: 700px) {
+  [data-controller="diagnosis"] {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    padding: 13px 11px;
+    border-radius: 15px;
+  }
+
+  [data-controller="diagnosis"] > h1 {
+    font-size: 21px;
+  }
+
+  [data-controller="diagnosis"] > p[data-diagnosis-target="progress"] {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  [data-controller="diagnosis"] form [data-diagnosis-target="question"]:not([hidden]) {
+    padding: 11px 9px;
+  }
+
+  [data-controller="diagnosis"] form [data-diagnosis-target="question"] h3 {
+    margin-bottom: 7px;
+    font-size: 11px;
+  }
+
+  [data-controller="diagnosis"] form [data-diagnosis-target="question"] p {
+    margin-bottom: 9px;
+    font-size: 15px;
+  }
+
+  [data-controller="diagnosis"] form [data-diagnosis-target="question"] label {
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  [data-controller="diagnosis"] form [data-diagnosis-target="question"] input[type="radio"] {
+    width: 16px;
+    height: 16px;
+  }
+
+  [data-controller="diagnosis"] form > div:last-child {
+    gap: 9px;
+    margin-top: 11px;
+  }
+
+  [data-controller="diagnosis"] form > div:last-child button {
+    min-width: 0;
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+}
+

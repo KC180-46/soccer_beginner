@@ -1,0 +1,303 @@
+
+/* ==============================
+   投稿詳細画面
+============================== */
+
+.tweets-show-page {
+  --pitch-green: #238447;
+  --deep-green: #155c35;
+  --light-green: #e9f4e9;
+  --dark-text: #26352d;
+  --body-text: #3f4d44;
+  --border-color: #d5e2d6;
+
+  min-height: 100vh;
+  padding: 16px 18px 30px;
+  background: #edf4ec;
+  color: var(--dark-text);
+}
+
+.tweets-show-page * {
+  box-sizing: border-box;
+}
+
+.show-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* メインカード */
+
+.show-card {
+  padding: 22px 28px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(35, 80, 45, 0.05);
+}
+
+/* タイトル */
+
+.show-post-heading {
+  margin-bottom: 12px;
+}
+
+.show-post-type {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 4px 12px;
+  background: var(--light-green);
+  border-radius: 20px;
+  color: var(--deep-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.show-post-heading h1 {
+  margin: 0;
+  color: var(--deep-green);
+  font-size: 25px;
+  line-height: 1.4;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* 投稿情報 */
+
+.show-information {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.show-information span {
+  padding: 5px 11px;
+  background: #f2f7f1;
+  border-radius: 6px;
+  color: #536358;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 写真とおすすめポイント */
+
+.show-main-content {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.show-image-area {
+  width: 100%;
+  text-align: center;
+}
+
+.show-image {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+/* おすすめポイント */
+
+.show-about-section {
+  min-width: 0;
+}
+
+.show-about-section h2,
+.show-youtube-section h2 {
+  margin: 0 0 9px;
+  padding-left: 10px;
+  border-left: 4px solid var(--pitch-green);
+  color: var(--deep-green);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.show-about {
+  color: var(--body-text);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.show-about p {
+  margin: 0 0 8px;
+}
+
+.show-about p:last-child {
+  margin-bottom: 0;
+}
+
+/* YouTube */
+
+.show-youtube-section {
+  margin-top: 20px;
+}
+
+.show-youtube {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000000;
+  border-radius: 9px;
+}
+
+.show-youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* タグ */
+
+.show-tags-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.show-tag {
+  display: inline-block;
+  padding: 5px 11px;
+  background: var(--light-green);
+  border: 1px solid #c8e2ca;
+  border-radius: 20px;
+  color: var(--deep-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 投稿日 */
+
+.show-post-date {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  color: #78847b;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* 操作ボタン */
+
+.show-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.show-edit-button,
+.show-delete-button,
+.show-back-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 125px;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.show-edit-button {
+  background: var(--pitch-green);
+  color: #ffffff;
+}
+
+.show-edit-button:hover {
+  background: var(--deep-green);
+  color: #ffffff;
+}
+
+.show-delete-button {
+  background: #f8e9e7;
+  color: #b43c32;
+}
+
+.show-delete-button:hover {
+  background: #f1d5d1;
+}
+
+.show-actions form {
+  margin: 0;
+}
+
+.show-back-button {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--deep-green);
+}
+
+.show-back-button:hover {
+  background: var(--light-green);
+}
+
+/* スマートフォン */
+
+@media screen and (max-width: 600px) {
+  .tweets-show-page {
+    padding: 10px 10px 24px;
+  }
+
+  .show-card {
+    padding: 17px 15px;
+  }
+
+  .show-post-heading h1 {
+    font-size: 21px;
+  }
+
+  .show-main-content {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .show-image {
+    max-height: 150px;
+  }
+
+  .show-about-section h2,
+  .show-youtube-section h2 {
+    font-size: 17px;
+  }
+
+  .show-about {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .show-youtube-section {
+    margin-top: 17px;
+  }
+
+  .show-actions {
+    gap: 8px;
+  }
+
+  .show-edit-button,
+  .show-delete-button,
+  .show-back-button {
+    min-width: 110px;
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+}
+

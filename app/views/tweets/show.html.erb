@@ -1,36 +1,102 @@
-<h1>GeekTwitter</h1>
-<h3>Tweet詳細</h3>
 
-<div class="tweet">
+<div class="tweets-show-page">
+  <div class="show-container">
 
-  <% if @tweet.image.attached? %>
-    <%= image_tag @tweet.image, width: 300 %>
-  <% end %>
+    <article class="show-card">
 
-  <% if @tweet.youtube_url.present? %>
-    <iframe
-      width="560"
-      height="315"
-      src="https://www.youtube.com/embed/<%= find_youtube_url(@tweet.youtube_url) %>"
-      title="YouTube video player"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  <% end %>
+      <!-- タイトル -->
+      <div class="show-post-heading">
+        <% if @tweet.post_type.present? %>
+          <span class="show-post-type"><%= @tweet.post_type %></span>
+        <% end %>
 
-  <p><%= @tweet.about %></p>
-  <p><%= @tweet.created_at %></p>
+        <% if @tweet.name.present? %>
+          <h1><%= @tweet.name %></h1>
+        <% end %>
+      </div>
 
+      <!-- 投稿情報 -->
+      <% if @tweet.belong_to.present? || @tweet.year.present? || @tweet.competition.present? %>
+        <div class="show-information">
+          <% if @tweet.belong_to.present? %>
+            <span><%= @tweet.belong_to %></span>
+          <% end %>
+
+          <% if @tweet.year.present? %>
+            <span><%= @tweet.year %></span>
+          <% end %>
+
+          <% if @tweet.competition.present? %>
+            <span><%= @tweet.competition %></span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <!-- 写真とおすすめポイント -->
+      <div class="show-main-content">
+
+        <% if @tweet.image.attached? %>
+          <div class="show-image-area">
+            <%= image_tag @tweet.image, class: "show-image" %>
+          </div>
+        <% end %>
+
+        <section class="show-about-section">
+          <h2>おすすめポイント</h2>
+          <div class="show-about">
+            <%= simple_format(@tweet.about) %>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- YouTube -->
+      <% if @tweet.youtube_url.present? %>
+        <section class="show-youtube-section">
+          <h2>関連動画</h2>
+          <div class="show-youtube">
+            <iframe
+              src="https://www.youtube.com/embed/<%= find_youtube_url(@tweet.youtube_url) %>"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </section>
+      <% end %>
+
+      <!-- タグ -->
+      <% if @tweet.tags.any? %>
+        <div class="show-tags-section">
+          <% @tweet.tags.each do |tag| %>
+            <span class="show-tag"># <%= tag.name %></span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <!-- 投稿日 -->
+      <div class="show-post-date">
+        投稿日：<%= @tweet.created_at.strftime("%Y年%m月%d日") %>
+      </div>
+
+    </article>
+
+    <!-- ボタン -->
+    <div class="show-actions">
+      <% if user_signed_in? && @tweet.user_id == current_user.id %>
+        <%= link_to "編集する", edit_tweet_path(@tweet), class: "show-edit-button" %>
+
+        <%= button_to "削除する",
+            tweet_path(@tweet),
+            method: :delete,
+            class: "show-delete-button",
+            form: { data: { turbo_confirm: "この投稿を削除しますか？" } } %>
+      <% end %>
+
+      <%= link_to "投稿一覧に戻る", tweets_path, class: "show-back-button" %>
+    </div>
+
+  </div>
 </div>
-
-<% if user_signed_in? && @tweet.user_id == current_user.id %>
-  <%= link_to "編集する", edit_tweet_path(@tweet) %>
-  <%= button_to "削除する", tweet_path(@tweet), method: :delete %>
-<% end %>
-
-<%= link_to "Tweet一覧に戻る", tweets_path %>
-
-<% @tweet.tags.each do |tag| %>
-    <span><%= tag.name %></span>
-<% end %>

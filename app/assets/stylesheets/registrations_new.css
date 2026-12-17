@@ -1,0 +1,150 @@
+
+/* =====================================
+   新規登録画面
+===================================== */
+
+.registrations-new-page {
+  background-color: #ffffff;
+  color: #333333;
+  min-height: 80vh;
+  padding: 35px 15px;
+}
+
+.registrations-new-page .registrations-new-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  background-color: #f8fbff;
+  border: 3px solid #7b9fc9;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(30, 70, 120, 0.06);
+}
+
+.registrations-new-page .registrations-new-title {
+  color: #333333;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: left;
+  margin: 0 0 5px;
+}
+
+.registrations-new-page .registrations-new-subtitle {
+  color: #777777;
+  font-size: 12px;
+  margin: 0 0 23px;
+}
+
+.registrations-new-page .registrations-new-form {
+  width: 100%;
+}
+
+.registrations-new-page .registrations-new-field {
+  margin-bottom: 15px;
+}
+
+.registrations-new-page .registrations-new-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #444444;
+  margin-bottom: 6px;
+}
+
+.registrations-new-page .registrations-new-field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 2px solid #aab8c9;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.registrations-new-page .registrations-new-field input:focus {
+  border-color: #3979bd;
+  box-shadow: 0 0 0 2px rgba(57, 121, 189, 0.12);
+}
+
+.registrations-new-page .registrations-new-hint {
+  font-size: 11px;
+  color: #888888;
+  margin: 0 0 5px;
+}
+
+.registrations-new-page .registrations-new-actions {
+  margin-top: 22px;
+}
+
+.registrations-new-page .registrations-new-actions input {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 2px solid #285b91;
+  border-radius: 7px;
+  background-color: #285b91;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.registrations-new-page .registrations-new-actions input:hover {
+  background-color: #1d456f;
+  border-color: #1d456f;
+}
+
+.registrations-new-page .registrations-new-links {
+  border-top: 2px solid #aabed5;
+  margin-top: 22px;
+  padding-top: 15px;
+  font-size: 12px;
+}
+
+.registrations-new-page .registrations-new-links a {
+  color: #285b91;
+  text-decoration: none;
+}
+
+.registrations-new-page .registrations-new-links a:hover {
+  color: #1d456f;
+  text-decoration: underline;
+}
+
+/* エラーメッセージ */
+
+.registrations-new-page #error_explanation {
+  color: #b22222;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.registrations-new-page #error_explanation h2 {
+  font-size: 14px;
+}
+
+.registrations-new-page #error_explanation ul {
+  padding-left: 20px;
+}
+
+
+/* スマートフォン */
+
+@media screen and (max-width: 600px) {
+  .registrations-new-page {
+    padding: 22px 13px;
+  }
+
+  .registrations-new-page .registrations-new-container {
+    padding: 22px 18px;
+  }
+
+  .registrations-new-page .registrations-new-title {
+    font-size: 22px;
+  }
+}

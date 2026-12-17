@@ -1,47 +1,80 @@
+
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Soccer" %></title>
+    <title><%= content_for(:title) || "サカトモ" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Soccer">
+    <meta name="application-name" content="サカトモ">
     <meta name="mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag "tweets_index", "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag "tweets_guide", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-   <body>
-  <header>
-   <h1>GeekTwitter</h1>
-   <div class="header-list">
-    <ul>
-     <% if user_signed_in? %>
-      <li><%= link_to "マイページ", user_path(current_user.id) %></li>
-      <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
-     <% else %>
-      <li><%= link_to "新規登録", new_user_registration_path %></li>
-      <li><%= link_to "ログイン", new_user_session_path %></li>
-     <% end %>
-    </ul>
-   </div>
-  </header>
-  <main>
-   <%= yield %>
-  </main>
- </body>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+
+        <!-- ロゴ -->
+          <%= link_to root_path, class: "header-logo" do %>
+            <%= image_tag "sakatomo_icon.png", class: "header-mascot" %>
+            <span class="header-site-name">サカトモ</span>
+          <% end %>
+
+        <!-- 右側のアカウントメニュー -->
+        <nav class="header-account-links">
+          <% if user_signed_in? %>
+            <%= link_to "マイページ", user_path(current_user.id), class: "header-link" %>
+            <%= button_to "ログアウト", destroy_user_session_path,
+                method: :delete,
+                class: "header-logout-button" %>
+          <% else %>
+            <%= link_to "ログイン", new_user_session_path, class: "header-link" %>
+            <%= link_to "新規登録", new_user_registration_path, class: "header-link header-signup" %>
+          <% end %>
+        </nav>
+
+        <!-- 折りたたみメニュー -->
+        <details class="header-menu">
+          <summary class="header-menu-button" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+          </summary>
+
+          <nav class="header-dropdown">
+            <%= link_to "トップページ", root_path %>
+            <%= link_to "投稿一覧", tweets_path %>
+            <%= link_to "新規投稿", new_tweet_path %>
+            <%= link_to "ガイド", tweets_guide_path %>
+            <%= link_to "推しチーム・選手診断", new_perfume_path %>
+
+            <% if user_signed_in? %>
+              <%= link_to "マイページ", user_path(current_user.id) %>
+              <%= button_to "ログアウト", destroy_user_session_path,
+                  method: :delete,
+                  class: "header-dropdown-logout" %>
+            <% else %>
+              <%= link_to "ログイン", new_user_session_path %>
+              <%= link_to "新規登録", new_user_registration_path %>
+            <% end %>
+          </nav>
+        </details>
+
+      </div>
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
+  </body>
 </html>

@@ -1,0 +1,46 @@
+
+/* =================================
+   投稿編集ページ
+================================= */
+
+.tweets-edit-page {
+  /* 共通デザインは tweets_new.css を利用 */
+}
+
+/* 現在の画像 */
+
+.tweets-edit-page .current-image-area {
+  margin: 10px 0 15px;
+  padding: 15px;
+  border: 1px solid #d5e2d6;
+  border-radius: 8px;
+  background: #f7faf6;
+}
+
+.tweets-edit-page .current-image-area .form-help {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.tweets-edit-page .current-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 700px) {
+  .tweets-edit-page .current-image-area {
+    padding: 12px;
+  }
+
+  .tweets-edit-page .current-image {
+    max-height: 220px;
+  }
+}

@@ -1,35 +1,48 @@
-<h2>Sign up</h2>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+<div class="registrations-new-page">
+  <div class="registrations-new-container">
 
-  <!--サインアップ時に名前を入力できるようにフォームを追加-->
-  <div class="field">
-    <%= f.label :name %><br />
-    <%= f.text_field :name, autofocus: true %>
-  </div>
+    <h2 class="registrations-new-title">新規登録</h2>
+    <p class="registrations-new-subtitle">アカウントを作成してサッカーをもっと楽しもう</p>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "registrations-new-form" }) do |f| %>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <%= render "users/shared/error_messages", resource: resource %>
+
+      <div class="registrations-new-field">
+        <%= f.label :name, "名前" %>
+        <%= f.text_field :name, autofocus: true %>
+      </div>
+
+      <div class="registrations-new-field">
+        <%= f.label :email, "メールアドレス" %>
+        <%= f.email_field :email, autocomplete: "email" %>
+      </div>
+
+      <div class="registrations-new-field">
+        <%= f.label :password, "パスワード" %>
+        <% if @minimum_password_length %>
+          <p class="registrations-new-hint">
+            <%= @minimum_password_length %>文字以上で入力してください
+          </p>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password" %>
+      </div>
+
+      <div class="registrations-new-field">
+        <%= f.label :password_confirmation, "パスワード（確認）" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+      </div>
+
+      <div class="registrations-new-actions">
+        <%= f.submit "新規登録" %>
+      </div>
+
     <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
+    <div class="registrations-new-links">
+      <%= render "users/shared/links" %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
   </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+</div>
