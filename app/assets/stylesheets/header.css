@@ -5,11 +5,22 @@
 
 .site-header {
   width: 100%;
-  background-color: #24633d;
+  background-color: #188038;
   color: #ffffff;
   position: relative;
   z-index: 1000;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+  /* PC・スマホ共通のフォント */
+  font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  font-style: normal;
+}
+
+.site-header *,
+.site-header *::before,
+.site-header *::after {
+  font-family: inherit;
+  font-style: normal;
 }
 
 .header-inner {
@@ -57,12 +68,17 @@
 }
 
 .header-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #ffffff;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   transition: opacity 0.2s;
+  line-height: 20px;
+  height: 20px;
 }
 
 .header-link:hover {
@@ -71,7 +87,7 @@
 
 .header-signup {
   background: #ffffff;
-  color: #24633d;
+  color: #188038;
   padding: 8px 15px;
   border-radius: 20px;
 }
@@ -80,9 +96,14 @@
 
 .header-account-links form {
   margin: 0;
+  display: flex;
+  align-items: center;
 }
 
 .header-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
   color: #ffffff;
@@ -91,6 +112,10 @@
   cursor: pointer;
   padding: 0;
   white-space: nowrap;
+  line-height: 20px;
+  height: 20px;
+  font-family: inherit;
+  appearance: none;
 }
 
 .header-logout-button:hover {
@@ -241,3 +266,4 @@
     padding: 0 9px;
   }
 }
+

@@ -4,15 +4,24 @@
 ======================================== */
 
 .top-page {
-  --top-green: #65b98a;
-  --top-green-dark: #398b62;
-  --top-green-light: #e9f7ed;
-  --top-blue: #75b9dc;
-  --top-blue-light: #eaf5fb;
-  --top-text: #43594b;
+  --top-green: #269653;
+  --top-green-dark: #176638;
+  --top-text: #263d2e;
 
   min-height: 100vh;
-  background-color: #ffffff;
+
+  /* 背景画像をかなり薄く表示 */
+  background-color: #f1f6f0;
+  background-image:
+    linear-gradient(
+      rgba(241, 246, 240, 0.92),
+      rgba(241, 246, 240, 0.92)
+    ),
+    url("../images/soccer-field-bg.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
   color: var(--top-text);
   font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
   overflow-x: hidden;
@@ -47,187 +56,68 @@
 
 .top-page .top-hero {
   position: relative;
+  display: grid;
   padding-top: 25px;
   text-align: center;
 }
 
 .top-page .top-hero-illustration {
+  grid-area: 1 / 1;
   position: relative;
   width: 100%;
   height: 285px;
   max-width: 900px;
   margin: 0 auto;
-
   overflow: hidden;
-  border-radius: 35px;
-  background: linear-gradient(
-    180deg,
-    #eaf7fc 0%,
-    #f3fbf5 75%,
-    #e4f4e8 100%
-  );
+  border-radius: 25px;
+  background-color: #245b37;
 }
 
-/* 太陽 */
-
-.top-page .top-hero-sun {
-  position: absolute;
-  top: 30px;
-  right: 13%;
-
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background-color: #ffe5a3;
-}
-
-/* 雲 */
-
-.top-page .top-hero-cloud {
-  position: absolute;
-  width: 75px;
-  height: 25px;
-  border-radius: 30px;
-  background-color: #ffffff;
-  opacity: 0.9;
-}
-
-.top-page .top-hero-cloud::before,
-.top-page .top-hero-cloud::after {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  border-radius: 50%;
-  background-color: #ffffff;
-}
-
-.top-page .top-hero-cloud::before {
-  left: 12px;
-  width: 32px;
-  height: 32px;
-}
-
-.top-page .top-hero-cloud::after {
-  right: 10px;
-  width: 25px;
-  height: 25px;
-}
-
-.top-page .top-hero-cloud-left {
-  top: 65px;
-  left: 13%;
-}
-
-.top-page .top-hero-cloud-right {
-  top: 100px;
-  right: 25%;
-  transform: scale(0.75);
-}
-
-/* サッカーコート */
-
-.top-page .top-hero-field {
-  position: absolute;
-  bottom: -95px;
-  left: -5%;
-  width: 110%;
-  height: 210px;
-
-  border-radius: 50% 50% 0 0;
-  background: #9bd4a2;
-  border: 4px solid #ffffff;
-}
-
-.top-page .top-field-line {
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  width: 2px;
-  height: 130px;
-  background-color: rgba(255, 255, 255, 0.7);
-}
-
-.top-page .top-field-center {
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  width: 95px;
-  height: 95px;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-
-.top-page .top-field-circle {
-  position: absolute;
-  top: 76px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transform: translateX(-50%);
-}
-
-/* サッカーボール */
-
-.top-page .top-hero-ball {
-  position: absolute;
-  z-index: 2;
-  bottom: 65px;
-  right: 23%;
-
-  font-size: 76px;
-  transform: rotate(-15deg);
-}
-
-/* 飾り */
-
-.top-page .top-hero-star {
-  position: absolute;
-  color: #f5c75e;
-}
-
-.top-page .top-star-one {
-  top: 65px;
-  right: 35%;
-  font-size: 30px;
-}
-
-.top-page .top-star-two {
-  top: 135px;
-  left: 27%;
-  font-size: 25px;
+.top-page .top-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+  filter: brightness(0.88);
 }
 
 /* タイトル */
 
 .top-page .top-hero-text {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
   position: relative;
   z-index: 3;
-  margin-top: -90px;
-  padding-bottom: 35px;
+  width: 100%;
+  margin: 0;
+  padding: 20px 12px;
 }
 
 .top-page .top-hero-text h1 {
   margin: 0;
-  color: var(--top-green-dark);
+  color: #ffffff;
   font-size: clamp(40px, 6vw, 58px);
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
 }
 
 .top-page .top-hero-copy {
   margin: 5px 0 0;
-  color: #426d56;
+  color: #ffffff;
   font-size: 22px;
   font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .top-page .top-hero-description {
   margin: 10px 0 0;
-  color: #81958a;
+  color: #ffffff;
   font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
 /* ========================================
@@ -246,20 +136,22 @@
 .top-page .top-menu-heading span {
   display: block;
   margin-bottom: 5px;
-  color: var(--top-green);
+  color: #27864d;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .top-page .top-menu-heading h2 {
   margin: 0;
-  color: var(--top-text);
+  color: #263d2e;
   font-size: 25px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
-/* 3つのカード */
+/* ========================================
+   3つのカード
+======================================== */
 
 .top-page .top-menu-cards {
   display: grid;
@@ -280,7 +172,7 @@
   min-height: 270px;
   padding: 30px 15px 25px;
 
-  border: 2px solid transparent;
+  border: 2px solid;
   border-radius: 25px;
 
   text-align: center;
@@ -288,12 +180,15 @@
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
-    background-color 0.25s ease;
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
+/* カーソルを合わせた時 */
+
 .top-page .top-menu-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 25px rgba(65, 100, 75, 0.13);
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(35, 65, 43, 0.22);
 }
 
 .top-page .top-menu-card:focus-visible {
@@ -301,40 +196,45 @@
   outline-offset: 4px;
 }
 
-/* 観戦ガイド */
+/* 観戦ガイド：グリーン */
 
 .top-page .top-guide-card {
-  background-color: #edf8ef;
-  border-color: #d8eddd;
+  background-color: #d2f0da;
+  border-color: #55ad72;
 }
 
 .top-page .top-guide-card:hover {
-  background-color: #e2f4e6;
+  background-color: #c1e9cd;
+  border-color: #328b53;
 }
 
-/* 診断 */
+/* 診断：ピンク */
 
 .top-page .top-diagnosis-card {
-  background-color: #edf6fc;
-  border-color: #d8eaf6;
+  background-color: #f9dce8;
+  border-color: #dc83a5;
 }
 
 .top-page .top-diagnosis-card:hover {
-  background-color: #e0f0fa;
+  background-color: #f5cbdc;
+  border-color: #c75d87;
 }
 
-/* 投稿一覧 */
+/* 投稿一覧：ブルー */
 
 .top-page .top-posts-card {
-  background-color: #f0f7ed;
-  border-color: #e0edda;
+  background-color: #d8eafa;
+  border-color: #6da8d8;
 }
 
 .top-page .top-posts-card:hover {
-  background-color: #e6f2e0;
+  background-color: #c7e1f6;
+  border-color: #468bc4;
 }
 
-/* アイコン */
+/* ========================================
+   アイコン
+======================================== */
 
 .top-page .top-card-icon {
   display: flex;
@@ -350,18 +250,20 @@
 }
 
 .top-page .top-guide-icon {
-  background-color: #d5efdc;
+  background-color: #a8dfb8;
 }
 
 .top-page .top-diagnosis-icon {
-  background-color: #d6ebf8;
+  background-color: #f1b9d0;
 }
 
 .top-page .top-posts-icon {
-  background-color: #dcefd3;
+  background-color: #acd0ef;
 }
 
-/* カード内の文字 */
+/* ========================================
+   カード内の文字
+======================================== */
 
 .top-page .top-card-text {
   width: 100%;
@@ -370,29 +272,55 @@
 .top-page .top-card-number {
   display: block;
   margin-bottom: 5px;
-
-  color: #8fa99a;
+  color: #42634c;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 2px;
+}
+
+.top-page .top-diagnosis-card .top-card-number {
+  color: #9b4568;
+}
+
+.top-page .top-posts-card .top-card-number {
+  color: #37688e;
 }
 
 .top-page .top-card-text h3 {
   margin: 0 0 10px;
-  color: #42644f;
+  color: #234b31;
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 900;
   overflow-wrap: anywhere;
+}
+
+.top-page .top-diagnosis-card .top-card-text h3 {
+  color: #803650;
+}
+
+.top-page .top-posts-card .top-card-text h3 {
+  color: #285575;
 }
 
 .top-page .top-card-text p {
   margin: 0;
-  color: #788c7e;
+  color: #405c48;
   font-size: 13px;
+  font-weight: 600;
   line-height: 1.8;
 }
 
-/* 矢印 */
+.top-page .top-diagnosis-card .top-card-text p {
+  color: #79485c;
+}
+
+.top-page .top-posts-card .top-card-text p {
+  color: #3f6079;
+}
+
+/* ========================================
+   矢印
+======================================== */
 
 .top-page .top-card-arrow {
   display: flex;
@@ -405,11 +333,19 @@
 
   border-radius: 50%;
   background-color: #ffffff;
-  color: var(--top-green-dark);
+  color: #176638;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 900;
 
   transition: transform 0.2s ease;
+}
+
+.top-page .top-diagnosis-card .top-card-arrow {
+  color: #a13e68;
+}
+
+.top-page .top-posts-card .top-card-arrow {
+  color: #326d9c;
 }
 
 .top-page .top-menu-card:hover .top-card-arrow {
@@ -422,14 +358,15 @@
 
 .top-page .top-footer {
   padding: 20px 0 30px;
-  border-top: 1px solid #edf3ee;
+  border-top: 1px solid #dce8dc;
   text-align: center;
 }
 
 .top-page .top-footer p {
   margin: 0;
-  color: #9aafa1;
+  color: #647d6a;
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
@@ -449,22 +386,11 @@
 
   .top-page .top-hero-illustration {
     height: 230px;
-    border-radius: 25px;
+    border-radius: 22px;
   }
 
-  .top-page .top-hero-field {
-    bottom: -105px;
-  }
-
-  .top-page .top-hero-ball {
-    right: 18%;
-    bottom: 55px;
-    font-size: 65px;
-  }
-
-  .top-page .top-hero-text {
-    margin-top: -65px;
-    padding-bottom: 25px;
+  .top-page .top-hero-text h1 {
+    font-size: 48px;
   }
 
   .top-page .top-hero-copy {
@@ -516,21 +442,11 @@
 
   .top-page .top-hero-illustration {
     height: 190px;
-  }
-
-  .top-page .top-hero-sun {
-    width: 45px;
-    height: 45px;
-  }
-
-  .top-page .top-hero-ball {
-    right: 13%;
-    bottom: 43px;
-    font-size: 52px;
+    border-radius: 18px;
   }
 
   .top-page .top-hero-text {
-    margin-top: -55px;
+    padding: 15px 8px;
   }
 
   .top-page .top-hero-text h1 {
@@ -539,6 +455,10 @@
 
   .top-page .top-hero-copy {
     font-size: 17px;
+  }
+
+  .top-page .top-hero-description {
+    font-size: 11px;
   }
 
   .top-page .top-menu-heading h2 {
@@ -600,3 +520,4 @@
     transition: none !important;
   }
 }
+

@@ -52,7 +52,7 @@
           <span class="guide-contents-arrow">↓</span>
         </a>
 
-        <a href="#guide-03" class="guide-contents-card guide-contents-green">
+        <a href="#guide-03" class="guide-contents-card guide-contents-red">
           <span class="guide-contents-number">03</span>
           <span class="guide-contents-icon">👀</span>
           <span class="guide-contents-title">どう楽しむ？</span>
@@ -60,7 +60,7 @@
           <span class="guide-contents-arrow">↓</span>
         </a>
 
-        <a href="#guide-04" class="guide-contents-card guide-contents-blue">
+        <a href="#guide-04" class="guide-contents-card guide-contents-yellow">
           <span class="guide-contents-number">04</span>
           <span class="guide-contents-icon">📖</span>
           <span class="guide-contents-title">ルールを知ろう！</span>
@@ -68,7 +68,7 @@
           <span class="guide-contents-arrow">↓</span>
         </a>
 
-        <a href="#guide-05" class="guide-contents-card guide-contents-green">
+        <a href="#guide-05" class="guide-contents-card guide-contents-purple">
           <span class="guide-contents-number">05</span>
           <span class="guide-contents-icon">✨</span>
           <span class="guide-contents-title">もっと楽しむには？</span>
@@ -468,15 +468,15 @@
           チームから好きになるのも、選手から好きになるのも自由です。
         </p>
 
-        <div class="guide-diagnosis-banner">
+        <%= link_to perfumes_path, class: "guide-diagnosis-banner", aria: { label: "あなたに合ったチーム・選手を診断する" } do %>
           <div>
             <span>FIND YOUR FAVORITE</span>
             <h3>あなたに合ったチーム・選手を診断！</h3>
             <p>いくつかの質問に答えて、お気に入りを見つけてみましょう。</p>
           </div>
-          <span class="guide-diagnosis-icon">⚽</span>
-          <%= link_to "診断ページへ", perfumes_path, class: "guide-action-link" %>
-        </div>
+          <span class="guide-diagnosis-icon" aria-hidden="true">⚽</span>
+          <span class="guide-diagnosis-arrow" aria-hidden="true">診断する →</span>
+        <% end %>
       </div>
 
 
@@ -497,7 +497,7 @@
     <!-- 03 どう楽しむ？ -->
     <section class="guide-section" id="guide-03">
 
-      <div class="guide-section-heading">
+      <div class="guide-section-heading guide-heading-red">
         <span class="guide-section-number">03</span>
         <div>
           <span class="guide-section-label">HOW TO ENJOY</span>
@@ -627,7 +627,7 @@
     <!-- 04 ルールを知ろう！ -->
     <section class="guide-section" id="guide-04">
 
-      <div class="guide-section-heading guide-heading-blue">
+      <div class="guide-section-heading guide-heading-yellow">
         <span class="guide-section-number">04</span>
         <div>
           <span class="guide-section-label">FOOTBALL RULES</span>
@@ -998,7 +998,7 @@
     <!-- 05 もっと楽しむには？ -->
     <section class="guide-section" id="guide-05">
 
-      <div class="guide-section-heading">
+      <div class="guide-section-heading guide-heading-purple">
         <span class="guide-section-number">05</span>
         <div>
           <span class="guide-section-label">BEYOND THE MATCH</span>
@@ -1198,7 +1198,9 @@
 
 
       <div class="guide-final-message">
-        <span>⚽</span>
+        <%= image_tag "guide-final-kick.webp",
+          alt: "サッカー選手がボールを蹴る瞬間",
+          class: "guide-final-photo" %>
         <h3>自分だけのサッカーの楽しみ方を見つけよう！</h3>
         <p>
           観る、知る、応援する、誰かと語る。<br>

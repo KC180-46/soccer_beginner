@@ -70,11 +70,11 @@
   border-radius: 22px;
   background:
     linear-gradient(
-      115deg,
-      rgba(15, 77, 43, 0.97) 0%,
-      rgba(31, 119, 69, 0.95) 58%,
-      rgba(40, 120, 184, 0.88) 100%
-    );
+      0deg,
+      rgba(10, 42, 28, 0.58),
+      rgba(10, 42, 28, 0.58)
+    ),
+    url("guide-hero-stadium.webp") center 52% / cover no-repeat;
   color: #ffffff;
   box-shadow: 0 5px 16px rgba(31, 82, 47, 0.12);
 }
@@ -274,6 +274,39 @@
   background: #e0eff9;
 }
 
+/* 03：赤 */
+.guide-page .guide-contents-red {
+  border-color: #f0d1d1;
+  background: #fff0f0;
+}
+
+.guide-page .guide-contents-red:hover {
+  border-color: #e5a4a4;
+  background: #ffe3e3;
+}
+
+/* 04：黄色 */
+.guide-page .guide-contents-yellow {
+  border-color: #f0e2b8;
+  background: #fff9e8;
+}
+
+.guide-page .guide-contents-yellow:hover {
+  border-color: #e5cf8d;
+  background: #fff2cc;
+}
+
+/* 05：紫 */
+.guide-page .guide-contents-purple {
+  border-color: #e1d5f0;
+  background: #f6f0fc;
+}
+
+.guide-page .guide-contents-purple:hover {
+  border-color: #c4afe0;
+  background: #eee3fa;
+}
+
 .guide-page .guide-contents-number {
   position: absolute;
   top: 8px;
@@ -378,6 +411,45 @@
 
 .guide-page .guide-heading-blue h2 {
   color: #1b5d8c;
+}
+
+.guide-page .guide-heading-red .guide-section-number {
+  background: #cf4b4b;
+  box-shadow: 0 4px 0 #a93636;
+}
+
+.guide-page .guide-heading-red .guide-section-label {
+  color: #cf4b4b;
+}
+
+.guide-page .guide-heading-red h2 {
+  color: #a93636;
+}
+
+.guide-page .guide-heading-yellow .guide-section-number {
+  background: #d9a928;
+  box-shadow: 0 4px 0 #a77d13;
+}
+
+.guide-page .guide-heading-yellow .guide-section-label {
+  color: #bd8c12;
+}
+
+.guide-page .guide-heading-yellow h2 {
+  color: #8e6a12;
+}
+
+.guide-page .guide-heading-purple .guide-section-number {
+  background: #8056b5;
+  box-shadow: 0 4px 0 #5e3b8d;
+}
+
+.guide-page .guide-heading-purple .guide-section-label {
+  color: #8056b5;
+}
+
+.guide-page .guide-heading-purple h2 {
+  color: #5e3b8d;
 }
 
 .guide-page .guide-section-heading p {
@@ -909,12 +981,30 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 18px;
   margin-top: 17px;
-  padding: 20px 22px;
-  border-radius: 12px;
-  background: linear-gradient(110deg, #185c36, #287c50 65%, #2878b8);
-  color: #ffffff;
+  padding: 24px 27px;
+  border: 2px solid #f3b4cf;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #f3a8c8 0%, #f7c3d8 58%, #b9e8f4 100%);
+  color: #59364a;
+  box-shadow: 0 5px 13px rgba(207, 126, 163, 0.16);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.guide-page .guide-diagnosis-banner:hover {
+  transform: translateY(-3px);
+  border-color: #a8ddeb;
+  box-shadow: 0 9px 20px rgba(190, 119, 157, 0.23);
+  color: #59364a;
+}
+
+.guide-page .guide-diagnosis-banner:focus-visible {
+  outline: 3px solid #2878b8;
+  outline-offset: 4px;
 }
 
 .guide-page .guide-diagnosis-banner > div {
@@ -923,49 +1013,45 @@
 }
 
 .guide-page .guide-diagnosis-banner > div > span {
-  color: #c5e8d1;
+  color: #8a4567;
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
 }
 
 .guide-page .guide-diagnosis-banner h3 {
-  margin: 3px 0;
-  color: #ffffff;
-  font-size: 17px;
+  margin: 3px 0 5px;
+  color: #59364a;
+  font-size: 20px;
   font-weight: 900;
+  line-height: 1.5;
 }
 
 .guide-page .guide-diagnosis-banner p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 11px;
+  color: #68495a;
+  font-size: 12px;
 }
 
 .guide-page .guide-diagnosis-icon {
   flex: 0 0 auto;
-  font-size: 42px;
+  font-size: 48px;
 }
 
-.guide-page .guide-action-link {
+.guide-page .guide-diagnosis-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  padding: 10px 15px;
-  border-radius: 7px;
-  background: #ffffff;
-  color: var(--guide-green-dark);
-  font-size: 12px;
+  min-width: 125px;
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 9px;
+  background: linear-gradient(110deg, #f7d6e5 0%, #8fd8eb 100%);
+  color: #315568;
+  font-size: 14px;
   font-weight: 900;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.guide-page .guide-action-link:hover {
-  transform: translateY(-2px);
-  background: #e8f5eb;
+  box-shadow: 0 3px 8px rgba(80, 125, 145, 0.14);
 }
 
 
@@ -1731,6 +1817,16 @@
   text-align: center;
 }
 
+.guide-page .guide-final-photo {
+  display: block;
+  width: 100%;
+  height: 250px;
+  margin: 0 0 19px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
 .guide-page .guide-final-message > span {
   display: block;
   font-size: 35px;
@@ -2207,16 +2303,16 @@
 
   .guide-page .guide-diagnosis-banner {
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 15px;
+    gap: 9px 12px;
+    padding: 16px;
   }
 
   .guide-page .guide-diagnosis-banner > div {
-    flex-basis: calc(100% - 55px);
+    flex: 1 1 calc(100% - 55px);
   }
 
   .guide-page .guide-diagnosis-banner h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .guide-page .guide-diagnosis-banner p {
@@ -2227,9 +2323,12 @@
     font-size: 34px;
   }
 
-  .guide-page .guide-action-link {
-    width: 100%;
-    padding: 9px;
+  .guide-page .guide-diagnosis-arrow {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    text-align: center;
   }
 
   .guide-page .guide-enjoy-list {
@@ -2450,6 +2549,12 @@
 
   .guide-page .guide-final-message {
     padding: 19px 12px;
+  }
+
+  .guide-page .guide-final-photo {
+    height: 165px;
+    margin-bottom: 14px;
+    object-position: center 72%;
   }
 
   .guide-page .guide-final-message h3 {

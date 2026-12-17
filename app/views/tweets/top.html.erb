@@ -1,29 +1,19 @@
 
-<div class="top-page">
+<div class="top-page" style="background-image: linear-gradient(rgba(241, 246, 240, 0.92), rgba(241, 246, 240, 0.92)), url('<%= image_path "soccer-field-bg.png" %>');">
 
-  <!-- メインビジュアル -->
   <main class="top-main">
 
+    <!-- メインビジュアル -->
     <section class="top-hero">
 
       <div class="top-hero-illustration">
-        <div class="top-hero-sun"></div>
-        <div class="top-hero-cloud top-hero-cloud-left"></div>
-        <div class="top-hero-cloud top-hero-cloud-right"></div>
-
-        <div class="top-hero-field">
-          <div class="top-field-line"></div>
-          <div class="top-field-center"></div>
-          <div class="top-field-circle"></div>
-        </div>
-
-        <div class="top-hero-ball">⚽</div>
-        <div class="top-hero-star top-star-one">✦</div>
-        <div class="top-hero-star top-star-two">✧</div>
+        <%= image_tag "top-hero-soccer.webp.jpg",
+          alt: "青空の下に広がるサッカーコート",
+          class: "top-hero-image" %>
       </div>
 
       <div class="top-hero-text">
-        <h1>Soccer</h1>
+        <h1>Enjoy Soccer!</h1>
         <p class="top-hero-copy">
           サッカー観戦を、もっと楽しく。
         </p>
@@ -38,7 +28,7 @@
     <section class="top-menu">
 
       <div class="top-menu-heading">
-        <span>LET'S ENJOY SOCCER!</span>
+        <span>YOUR SOCCER LIFE STARTS HERE!</span>
         <h2>何をしてみる？</h2>
       </div>
 
@@ -93,3 +83,4 @@
 
   </main>
 </div>
+
